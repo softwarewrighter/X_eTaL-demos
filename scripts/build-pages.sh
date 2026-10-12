@@ -12,7 +12,8 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 base="/X_eTaL-demos"
 "$root/scripts/xetal.sh" >/dev/null  # the demos build on work/xetal
 "$root/scripts/libraries.sh" >/dev/null  # and read libraries from work/libraries
-"$root/scripts/demos.py" check
+py="$("$root/scripts/python-venv.sh")"
+"$py" "$root/scripts/demos.py" check
 mkdir -p "$root/pages"
 touch "$root/pages/.nojekyll"
 keep=()
@@ -32,7 +33,7 @@ while IFS= read -r slug; do
   rsync -a --delete "$dist/" "$root/pages/$slug/"
   # The catalog card's picture, when the demo has one (just screenshots).
   if [ -f "$root/demos/$slug/screenshot.png" ]; then cp "$root/demos/$slug/screenshot.png" "$root/pages/$slug/"; fi
-done < <("$root/scripts/demos.py" list)
+done < <("$py" "$root/scripts/demos.py" list)
 # Drop pages/<slug>/ of demos that no longer have a web app (doc/ is
 # not a demo slug; scripts/doc-site.sh below owns it).
 for d in "$root"/pages/*/; do
@@ -42,6 +43,6 @@ for d in "$root"/pages/*/; do
   printf '%s\n' ${keep[@]+"${keep[@]}"} | grep -qx "$s" || { echo "removing pages/$s/"; rm -rf "$d"; }
 done
 cp "$root/images/modern-xetal-logo.jpg" "$root/images/favicon.ico" "$root/pages/"
-"$root/scripts/build-catalog.py"
+"$py" "$root/scripts/build-catalog.py"
 "$root/scripts/doc-site.sh"
 echo "pages/ built (not tracked); just publish publishes it."

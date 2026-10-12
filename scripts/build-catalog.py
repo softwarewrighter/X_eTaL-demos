@@ -80,9 +80,32 @@ code {{ font-family: ui-monospace, "JuliaMono", Menlo, monospace; }}
 @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) .c-builtin {{ color: #8fb0ff; }}
   :root:not([data-theme="light"]) .c-userfunc {{ color: #8ce99a; }} :root:not([data-theme="light"]) .c-lambdaarg {{ color: #f783ac; }}
   :root:not([data-theme="light"]) .c-number {{ color: #ffd43b; }} :root:not([data-theme="light"]) .c-symbol {{ color: #66d9e8; }} }}
+.with-toc {{ display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; max-width: 1240px; margin: 0 auto; padding: 0 16px; }}
+.with-toc main {{ max-width: none; margin: 0; padding: 0; }}
+nav.toc {{ position: sticky; top: 16px; align-self: start; padding-top: 24px; font-size: .92rem; }}
+nav.toc h2 {{ font-size: 1rem; margin: 0 0 8px; }}
+nav.toc h3 {{ font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 4px; }}
+nav.toc ul {{ list-style: none; padding: 0; margin: 0; }}
+nav.toc li {{ margin: 3px 0; }}
+nav.toc a {{ color: var(--accent); text-decoration: none; }}
+nav.toc a:hover {{ text-decoration: underline; }}
+@media (max-width: 760px) {{ .with-toc {{ grid-template-columns: 1fr; gap: 0; }} nav.toc {{ position: static; padding-top: 12px; }} }}
 </style>
 </head>
 <body>
+<div class="with-toc">
+<nav class="toc" aria-label="Demos">
+<h2>Demos</h2>
+<ul>
+{toc}
+</ul>
+<h3>More</h3>
+<ul>
+<li><a href="doc/" target="_blank">Cross-reference</a></li>
+<li><a href="{repo}#start-here" target="_blank">Start here</a></li>
+<li><a href="{repo}" target="_blank">Repository</a></li>
+</ul>
+</nav>
 <main>
 <header>
 <div class="brand"><img class="logo" src="modern-xetal-logo.jpg" alt="X_eTaL"><h1>X_eTaL Demos</h1></div>
@@ -112,6 +135,7 @@ bridge today).</p>
 </section>
 {body}
 </main>
+</div>
 <footer>
 <span>Copyright (c) 2026 Michael A Wright</span><span class="sep">&middot;</span>
 <span>MIT License</span><span class="sep">&middot;</span>
@@ -167,16 +191,18 @@ def git(*args):
 
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "pages" / "index.html"
-    demos = json.loads(subprocess.run([str(ROOT / "scripts" / "demos.py"), "json"],
+    demos = json.loads(subprocess.run([sys.executable, str(ROOT / "scripts" / "demos.py"), "json"],
                                       capture_output=True, text=True, check=True).stdout)
     xsha = (ROOT / "XETAL_COMMIT").read_text().strip()
     if demos:
         body = '<section class="grid">\n' + "\n".join(card(m) for m in demos) + "\n</section>"
+        toc = "\n".join(f'<li><a href="#{html.escape(m["slug"])}">{html.escape(m["title"])}</a></li>' for m in demos)
     else:
         body = '<p class="empty">The first demo is on its way.</p>'
+        toc = ""
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(PAGE.format(
-        body=body, repo=REPO, xetal=XETAL, commit=git("rev-parse", "--short", "HEAD"),
+        body=body, toc=toc, repo=REPO, xetal=XETAL, commit=git("rev-parse", "--short", "HEAD"),
         xsha=xsha, xshort=xsha[:7], host=socket.gethostname().split(".")[0],
         stamp=datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S")))
     print(f"catalog: {out} ({len(demos)} demo(s))")

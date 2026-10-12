@@ -18,6 +18,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 xetal="${XETAL:-$root/bin/xetal}"
 export XETAL_PATH="$("$root/scripts/libraries.sh")"  # the pinned X_eTaL-libraries
+py="$("$root/scripts/python-venv.sh")"
 out="${XETAL_DOC_OUT:-$root/pages/doc}"
 rm -rf "$out"
 files=(demos/stencil-macros/Stencil.xtlm demos/xetal-pipes/stages/Pipes.xtl)
@@ -25,6 +26,6 @@ while IFS= read -r slug; do
   [ -n "$slug" ] || continue
   f="demos/$slug/$slug.xtl"
   [ -f "$f" ] && files+=("$f")
-done < <("$root/scripts/demos.py" list)
+done < <("$py" "$root/scripts/demos.py" list)
 "$xetal" doc --out "$out" "${files[@]}" > /dev/null
 echo "doc: $(find "$out" -name '*.html' | wc -l | tr -d ' ') pages in $out"

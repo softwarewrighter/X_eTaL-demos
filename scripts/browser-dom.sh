@@ -15,7 +15,8 @@ chrome="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 [ -x "$chrome" ] || { echo "browser-dom: no Chrome at $chrome (set CHROME)" >&2; exit 1; }
 live="${XETAL_PAGES_URL:-}"
 [ -n "$live" ] || [ -f "$root/pages/$slug/index.html" ] || { echo "browser-dom: no pages/$slug (just pages)" >&2; exit 1; }
-port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"
+py="$("$root/scripts/python-venv.sh")"
+port="$("$py" -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"
 tmp="$(mktemp -d)"
 site="$tmp/site"; mkdir -p "$site"; ln -s "$root/pages" "$site/X_eTaL-demos"
 server=""
@@ -24,7 +25,7 @@ trap cleanup EXIT
 if [ -n "$live" ]; then
   url="${live%/}/$slug/"
 else
-  python3 -m http.server "$port" --bind 127.0.0.1 --directory "$site" >/dev/null 2>&1 &
+  "$py" -m http.server "$port" --bind 127.0.0.1 --directory "$site" >/dev/null 2>&1 &
   server=$!
   for _ in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$port/" && break; sleep 0.1; done
   url="http://127.0.0.1:$port/X_eTaL-demos/$slug/"

@@ -38,7 +38,7 @@ check-xetal:
 
 # The demos, in catalog order
 demos:
-    @scripts/demos.py list
+    @"$(scripts/python-venv.sh)" scripts/demos.py list
 
 # Start a demo sub-project from demos/_template: just new-demo wave-tank "Wave tank"
 new-demo slug title:

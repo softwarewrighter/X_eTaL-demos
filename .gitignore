@@ -33,3 +33,6 @@ demos/*/web/dist/
 /tmp/
 work/
 bin/xetal
+
+# the Python venv for scripts/*.py (just python-venv; never system python)
+/.venv/

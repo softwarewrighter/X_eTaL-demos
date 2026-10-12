@@ -7,6 +7,7 @@
 #   scripts/selftest-demos.sh
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+py="$("$root/scripts/python-venv.sh")"
 XETAL_DEMOS_DIR="$(mktemp -d)"; export XETAL_DEMOS_DIR
 trap 'rm -rf "$XETAL_DEMOS_DIR"' EXIT
 t="$root/scripts/test-demos.sh"
@@ -31,7 +32,7 @@ expect fail "a program without a baseline"
 XETAL_BLESS=1 "$t" probe >/dev/null
 [ -f "$XETAL_DEMOS_DIR/probe/reg/cli-second.rgt" ]
 expect pass "after blessing the new program"
-"$root/scripts/build-catalog.py" "$XETAL_DEMOS_DIR/index.html" >/dev/null
+"$py" "$root/scripts/build-catalog.py" "$XETAL_DEMOS_DIR/index.html" >/dev/null
 grep -q '<h2>Probe &amp; Co</h2>' "$XETAL_DEMOS_DIR/index.html" \
   || { echo "selftest: the catalog has no card for the demo" >&2; exit 1; }
 ! grep -q 'href="probe/"' "$XETAL_DEMOS_DIR/index.html" \
