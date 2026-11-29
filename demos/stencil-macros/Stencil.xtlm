@@ -12,7 +12,9 @@
 ## each cell becomes the sum of its neighbors times the kernel's
 ## numbers (the kernel's center on the cell). The kernel is text, its
 ## rows apart by two spaces for the reader; the macro needs only that
-## there are 1, 9, 25, ... numbers.
+## there are 1, 9, 25, ... numbers. A 0 is read and writes no term, so
+## the macro uses its argument parsed, not copied (MC31).
+## uses: parsed
 ## >> "s:" u_se< "Stencil"
 ## >> h := 3 3 r_eshape 0 0 0 0 1 0 0 0 0
 ## >> "0 1 0  1 -4 1  0 1 0" s:s_tencil< "h"

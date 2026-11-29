@@ -177,13 +177,27 @@ pub fn expanded(k: &Kernel) -> Result<String, String> {
     xetal_program::expanded_with("stencil-macros.xtl", &program(k), &StoreLibraries).map_err(|d| d.to_string())
 }
 
-/// The step's line after expansion: the code the kernel became.
+/// The step's definition after expansion, on one line: the code the
+/// kernel became. `xetal expand` wraps a long line (X_eTaL bcdd353 on),
+/// so the definition is its first line and every line after it until
+/// its braces close, joined with single spaces, which gives back the
+/// one line the macro wrote.
 pub fn expanded_step(k: &Kernel) -> Result<String, String> {
     let text = expanded(k)?;
-    text.lines()
-        .find(|l| l.starts_with("u:s_tep :="))
-        .map(str::to_string)
-        .ok_or_else(|| "the expansion has no u:s_tep line".to_string())
+    let mut lines = text.lines().skip_while(|l| !l.starts_with("u:s_tep :="));
+    let first = lines.next().ok_or_else(|| "the expansion has no u:s_tep line".to_string())?;
+    let depth = |l: &str| l.matches('{').count() as i64 - l.matches('}').count() as i64;
+    let mut open = depth(first);
+    let mut step = first.trim_end().to_string();
+    for l in lines {
+        if open <= 0 {
+            break;
+        }
+        open += depth(l);
+        step.push(' ');
+        step.push_str(l.trim());
+    }
+    Ok(step)
 }
 
 /// The kernel applied by a direct loop (for the tests): each cell the
