@@ -41,10 +41,11 @@ fn best(f: &dyn Fn()) -> f64 {
 
 /// A program for one built-in on `x`, a 512 x 512 Float matrix, run
 /// `reps` times (so even a fast built-in takes tens of milliseconds,
-/// enough to time within the tolerance).
+/// enough to time within the tolerance). The result is `y!`, a variable
+/// that changes, since a name is bound once (X_eTaL's bound-once rule).
 fn builtin(line: &str, reps: usize) -> String {
-    let body: String = (0..reps).map(|_| format!("y := {line}\n")).collect();
-    format!("x := (512 c_at 512) r_eshape 0.5 0.25 0.125 0.75\n{body}s_hape y\n")
+    let body: String = (0..reps).map(|_| format!("y! := {line}\n")).collect();
+    format!("x := (512 c_at 512) r_eshape 0.5 0.25 0.125 0.75\n{body}s_hape y!\n")
 }
 
 fn run_builtin(line: &str, reps: usize) {

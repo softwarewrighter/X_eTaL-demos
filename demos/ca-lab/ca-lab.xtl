@@ -48,9 +48,9 @@ h := 15 '{ h -> tbl u:g_row h } p_ower (16 c_at 33) r_eshape r0
 (1 + h) s_elect ".#"
 
 # Rule 90: the Sierpinski triangle.
-tbl := u:b_its 90
-h := 15 '{ h -> tbl u:g_row h } p_ower (16 c_at 33) r_eshape r0
-(1 + h) s_elect ".#"
+tbl90 := u:b_its 90
+h90 := 15 '{ h -> tbl90 u:g_row h } p_ower (16 c_at 33) r_eshape r0
+(1 + h90) s_elect ".#"
 
 # Life as a table: rows are the states (dead, alive), columns the count
 # of live neighbors (0 to 8). Born with 3, survives with 2 or 3.
