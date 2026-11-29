@@ -32,10 +32,15 @@ img := 0.1 + (0.6 * f_loat disk) + (0.3 * f_loat box) + 0.001 * f_loat r_oll! (s
 # to it, so a ## here would leave a stray # in what it cuts). Each
 # kernel is three rows of three numbers; the macro writes the sum of
 # the shifted copies they weigh, and skips every 0.
-u:b_lur := { p -> ((((-1 o_-_1 (-1 o_-_2 p)) + (2 * (-1 o_-_1 p)) + (-1 o_-_1 (1 o_-_2 p)) + (2 * (-1 o_-_2 p)) + (4 * p) + (2 * (1 o_-_2 p)) + (1 o_-_1 (-1 o_-_2 p)) + (2 * (1 o_-_1 p)) + (1 o_-_1 (1 o_-_2 p))))) / 16 }
-u:e_dges := { p -> ((n_eg (-1 o_-_1 (-1 o_-_2 p))) + (n_eg (-1 o_-_1 p)) + (n_eg (-1 o_-_1 (1 o_-_2 p))) + (n_eg (-1 o_-_2 p)) + (8 * p) + (n_eg (1 o_-_2 p)) + (n_eg (1 o_-_1 (-1 o_-_2 p))) + (n_eg (1 o_-_1 p)) + (n_eg (1 o_-_1 (1 o_-_2 p)))) }
+u:b_lur := { p -> ((((-1 o_-_1 (-1 o_-_2 p)) + (2 * (-1 o_-_1 p)) + (-1 o_-_1 (1 o_-_2 p)) + (2 * (-1 o_-_2 p))
+    + (4 * p) + (2 * (1 o_-_2 p)) + (1 o_-_1 (-1 o_-_2 p)) + (2 * (1 o_-_1 p)) +
+    (1 o_-_1 (1 o_-_2 p))))) / 16 }
+u:e_dges := { p -> ((n_eg (-1 o_-_1 (-1 o_-_2 p))) + (n_eg (-1 o_-_1 p)) + (n_eg (-1 o_-_1 (1 o_-_2 p)))
+  + (n_eg (-1 o_-_2 p)) + (8 * p) + (n_eg (1 o_-_2 p)) + (n_eg (1 o_-_1 (-1 o_-_2 p)))
+  + (n_eg (1 o_-_1 p)) + (n_eg (1 o_-_1 (1 o_-_2 p)))) }
 u:s_harpen := { p -> ((n_eg (-1 o_-_1 p)) + (n_eg (-1 o_-_2 p)) + (5 * p) + (n_eg (1 o_-_2 p)) + (n_eg (1 o_-_1 p))) }
-u:e_mboss := { p -> ((-2 * (-1 o_-_1 (-1 o_-_2 p))) + (n_eg (-1 o_-_1 p)) + (n_eg (-1 o_-_2 p)) + p + (1 o_-_2 p) + (1 o_-_1 p) + (2 * (1 o_-_1 (1 o_-_2 p)))) }
+u:e_mboss := { p -> ((-2 * (-1 o_-_1 (-1 o_-_2 p))) + (n_eg (-1 o_-_1 p)) + (n_eg (-1 o_-_2 p)) + p
+  + (1 o_-_2 p) + (1 o_-_1 p) + (2 * (1 o_-_1 (1 o_-_2 p)))) }
 # Heat flows to the cooler neighbors: one step adds a
 # fifth of the Laplacian (its four neighbors less four
 # times itself).
