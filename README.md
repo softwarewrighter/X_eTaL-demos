@@ -219,7 +219,7 @@ at <https://softwarewrighter.github.io/X_eTaL-demos/doc/>.
 ## Status
 
 Thirteen demos are live on a shared page shell, each runnable at the
-command line and in the browser on the pinned X_eTaL (1998414): the
+command line and in the browser on the pinned X_eTaL (bcdd353): the
 Life microscope, Mandelbrot and Julia sets, reaction-diffusion, the
 wave tank, the cellular automata lab, Langton's ant, the abelian
 sandpile, N-body gravity, Fourier epicycles, the image pipeline,
