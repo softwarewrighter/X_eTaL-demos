@@ -1,0 +1,1 @@
+Show the advent-2026 README's X_eTaL as rendered (syntax-colored, decorated), not as typed: pictures drawn by the pinned xetal render --html, cut from the program itself (the user, 2026-12-02)

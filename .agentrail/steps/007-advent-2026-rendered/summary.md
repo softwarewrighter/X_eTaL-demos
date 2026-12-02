@@ -1,0 +1,1 @@
+advent-2026 README shows its X_eTaL as rendered: scripts/code-image.sh (xetal render --html --rainbow, JuliaMono, live demo colors, headless Chrome), demos/advent-2026/images.sh cuts definitions from the program, just code-images SLUG
