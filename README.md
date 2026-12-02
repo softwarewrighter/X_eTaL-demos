@@ -104,6 +104,7 @@ here and moved there (`docs/xetal-ml-asks.md`).
 | [Stencils by macro](demos/stencil-macros/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-demos/stencil-macros/)) | kernels written as pictures of numbers, turned into code by a macro library of our own; edit one and see what the program expands to | macro libraries, expansion, rotations | live |
 | [Eigencube](demos/eigencube/README.md) ([live](https://softwarewrighter.github.io/X_eTaL-demos/eigencube/)) | a Rubik's cube as 26 rotation matrices: turn the faces, scramble, solve (eigencube's search, with known sequences for the lower layers), step through the solution | matrix product, dyadic transpose, masks by dot products | live |
 | [Unix pipes in X_eTaL](demos/xetal-pipes/README.md) (command line) | `xetalcat sample.txt \| xetalgrep the \| xetalsort \| xetalhead -n 3`: cat, wc, grep, uniq, sort, head, tail as X_eTaL programs, byte for byte the real tools | text as arrays, scan, grade, compress | live |
+| [Advent of Code 2026](demos/advent-2026/README.md) (command line) | days 1 and 2 after Conor Hoekstra's TinyAPL: the most and least frequent numbers, steps round a wheel of colors, each part one expression | histogram, grade, adjacent differences, stable sort | live |
 
 A demo's name links to its own page (`demos/<name>/README.md`, with a
 screenshot) once it exists. What the "waiting" demos need from X_eTaL is listed in

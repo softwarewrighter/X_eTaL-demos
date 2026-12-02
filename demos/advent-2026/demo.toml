@@ -1,0 +1,12 @@
+# One demo's description: read by scripts/demos.py for the tests, the
+# README's demo list and the live catalog (pages/index.html).
+slug = "advent-2026"
+title = "Advent of Code 2026"
+summary = "Days 1 and 2 of Advent of Code 2026, after Conor Hoekstra's TinyAPL solutions: the three most and least frequent numbers, and steps round a wheel of six colors. Each day runs on a sample written inline. Command line only."
+wiki = "https://en.wikipedia.org/wiki/Advent_of_Code"
+idea = "Each part is one expression over the whole input: a histogram graded and taken, or the differences of adjacent places on a wheel summed; no loop over the input anywhere."
+line = "u:m_ost := { v -> '* r_/ 3 t_ake g_rade n_eg u:c_ounts v }"
+concepts = ["histogram", "grade", "adjacent differences", "index of", "stable sort"]
+status = "live"
+order = 59
+needs = []

@@ -1,0 +1,33 @@
+Advent of Code 2026 in TinyAPL, by Conor Hoekstra
+(https://codereport.github.io/Advent-of-Code-2026/), as advent-2026.xtl
+translates it. This file keeps the glyphs (the README is ASCII only).
+
+Day 1, part 1 then part 2:
+
+    ⦅×/3↑⍒∘⋵⦆
+    ⦅×/3↑·⍋∞@0∘⋵⦆
+
+Day 2:
+
+    s‿t ← 'roygbv'‿'rvbgyo'
+    P1  ← ⦅+/6-6|·-⌺0⍪s∘⍳⦆
+    P2  ← P1∘⦅t⋵⌿⊣⦆
+
+The glyphs, as TinyAPL's source defines them (RubenVerg/tinyapl, beta):
+
+    ⦅ ⦆   a train, built three tines at a time from the right
+    ·     an empty tine (the two to its right make an atop)
+    ⋵     one argument: histogram (how often each number 1, 2, ... occurs,
+          the inverse of where); two arguments: x⋵y counts each item of x in y
+    ⍒ ⍋   grade down, grade up
+    ↑     take
+    ×/    multiply along (reduce)
+    ∞@0   replace the items equal to 0 with infinity
+    ∘     bind an argument (s∘⍳ is s⍳ with s fixed), or atop
+    ⍳     index of (from 1)
+    ⍪     join (0⍪v puts 0 before v)
+    -⌺    subtract on adjacent pairs: each item minus the next
+    6|    the remainder after dividing by 6 (never negative)
+    ⌿     replicate: each item of the right repeated as the left says
+    ⊣     the left argument
+    s‿t   strand assignment of two names
