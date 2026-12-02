@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/advent-2026/advent-2026.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>/home/user/x_etal-demos/work/libraries/libs/Eigencube/src/</h3>
+<ul>
+<li><a href="home-user-x_etal-demos-work-libraries-libs-Eigencube-src-Eigencube.xtl.html">Eigencube.xtl</a></li>
+</ul>
+<h3>demos/advent-2026/</h3>
+<ul>
+<li><a href="demos-advent-2026-advent-2026.xtl.html">advent-2026.xtl</a></li>
+</ul>
+<h3>demos/ca-lab/</h3>
+<ul>
+<li><a href="demos-ca-lab-ca-lab.xtl.html">ca-lab.xtl</a></li>
+</ul>
+<h3>demos/eigencube/</h3>
+<ul>
+<li><a href="demos-eigencube-eigencube.xtl.html">eigencube.xtl</a></li>
+</ul>
+<h3>demos/fourier-epicycles/</h3>
+<ul>
+<li><a href="demos-fourier-epicycles-fourier-epicycles.xtl.html">fourier-epicycles.xtl</a></li>
+</ul>
+<h3>demos/image-pipeline/</h3>
+<ul>
+<li><a href="demos-image-pipeline-image-pipeline.xtl.html">image-pipeline.xtl</a></li>
+</ul>
+<h3>demos/julia/</h3>
+<ul>
+<li><a href="demos-julia-julia.xtl.html">julia.xtl</a></li>
+</ul>
+<h3>demos/langtons-ant/</h3>
+<ul>
+<li><a href="demos-langtons-ant-langtons-ant.xtl.html">langtons-ant.xtl</a></li>
+</ul>
+<h3>demos/life-microscope/</h3>
+<ul>
+<li><a href="demos-life-microscope-life-microscope.xtl.html">life-microscope.xtl</a></li>
+</ul>
+<h3>demos/mandelbrot/</h3>
+<ul>
+<li><a href="demos-mandelbrot-mandelbrot.xtl.html">mandelbrot.xtl</a></li>
+</ul>
+<h3>demos/nbody/</h3>
+<ul>
+<li><a href="demos-nbody-nbody.xtl.html">nbody.xtl</a></li>
+</ul>
+<h3>demos/reaction-diffusion/</h3>
+<ul>
+<li><a href="demos-reaction-diffusion-reaction-diffusion.xtl.html">reaction-diffusion.xtl</a></li>
+</ul>
+<h3>demos/sandpile/</h3>
+<ul>
+<li><a href="demos-sandpile-sandpile.xtl.html">sandpile.xtl</a></li>
+</ul>
+<h3>demos/stencil-macros/</h3>
+<ul>
+<li><a href="demos-stencil-macros-stencil-macros.xtl.html">stencil-macros.xtl</a></li>
+<li><a href="demos-stencil-macros-Stencil.xtlm.html">Stencil.xtlm</a></li>
+</ul>
+<h3>demos/wave-tank/</h3>
+<ul>
+<li><a href="demos-wave-tank-wave-tank.xtl.html">wave-tank.xtl</a></li>
+</ul>
+<h3>demos/xetal-pipes/</h3>
+<ul>
+<li><a href="demos-xetal-pipes-xetal-pipes.xtl.html">xetal-pipes.xtl</a></li>
+</ul>
+<h3>demos/xetal-pipes/stages/</h3>
+<ul>
+<li><a href="demos-xetal-pipes-stages-Pipes.xtl.html">Pipes.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#L14">numbers</a></li>
+<li class="item"><a href="#L18"><span class="c-userfunc">ᵘc̲ounts</span></a></li>
+<li class="item"><a href="#L22"><span class="c-userfunc">ᵘm̲ost</span></a></li>
+<li class="item"><a href="#L26"><span class="c-userfunc">ᵘl̲east</span></a></li>
+<li class="item"><a href="#L44">colors</a></li>
+<li class="item"><a href="#L47">wheel</a></li>
+<li class="item"><a href="#L50">regroup</a></li>
+<li class="item"><a href="#L54"><span class="c-userfunc">ᵘs̲teps</span></a></li>
+<li class="item"><a href="#L59"><span class="c-userfunc">ᵘr̲egrouped</span></a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">source</span><a href="demos-advent-2026-advent-2026.xtl.html">demos/advent-2026/advent-2026.xtl</a></h1>
+<div class="source"><span class="line" id="L1"><a class="ln" href="#L1">1</a><span class="c-comment">⍝</span><span class="c-comment">!/usr/bin/env xetal</span></span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a><span class="c-doc">⍝│</span><span class="c-doc"> Advent of Code 2026, days 1 and 2, in X_eTaL, after Conor</span></span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a><span class="c-doc">⍝│</span><span class="c-doc"> Hoekstra's TinyAPL solutions (codereport.github.io/Advent-of-Code-2026).</span></span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a><span class="c-doc">⍝│</span><span class="c-doc"> Each player's puzzle input is generated for them, and so is their</span></span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a><span class="c-doc">⍝│</span><span class="c-doc"> answer, so each day runs here on a small sample written inline, with</span></span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a><span class="c-doc">⍝│</span><span class="c-doc"> its answers worked by hand; paste your own input in its place.</span></span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a></span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a><span class="c-heading">⍝━━</span><span class="c-heading"> Day 1: the most and the least frequent numbers</span></span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a><span class="c-comment">⍝</span><span class="c-comment"> TinyAPL:  ⦅×/3↑⍒∘⋵⦆  and  ⦅×/3↑·⍋∞@0∘⋵⦆</span></span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a><span class="c-comment">⍝</span><span class="c-comment"> ⋵ is TinyAPL's histogram (how often each number 1, 2, ... occurs),</span></span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a><span class="c-comment">⍝</span><span class="c-comment"> ⍒ and ⍋ grade it, 3↑ takes the first three numbers, ×/ multiplies.</span></span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a></span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a><span class="c-doc">⍝│</span><span class="c-doc"> numbers: day 1's sample input (yours in its place).</span></span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a>numbers ← <span class="c-number">3</span> <span class="c-number">1</span> <span class="c-number">4</span> <span class="c-number">1</span> <span class="c-number">5</span> <span class="c-number">9</span> <span class="c-number">2</span> <span class="c-number">6</span> <span class="c-number">5</span> <span class="c-number">3</span> <span class="c-number">5</span></span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a></span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a><span class="c-doc">⍝│</span><span class="c-doc"> u:c_ounts v: how often each number from 1 to the largest occurs in</span></span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a><span class="c-doc">⍝│</span><span class="c-doc"> v (TinyAPL's histogram): each number against every item, summed.</span></span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a><span class="c-userfunc">ᵘc̲ounts</span> ← <span class="c-depth0">{</span> v → <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> <span class="c-depth1">(</span><a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <span class="c-builtin">'</span><a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> v<span class="c-depth1">)</span> <span class="c-symbol">'</span><a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> v <span class="c-depth0">}</span></span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a></span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a><span class="c-doc">⍝│</span><span class="c-doc"> u:m_ost v: the product of the three most frequent numbers (ties to</span></span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a><span class="c-doc">⍝│</span><span class="c-doc"> the smaller number: the grade is stable).</span></span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a><span class="c-userfunc">ᵘm̲ost</span> ← <span class="c-depth0">{</span> v → <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="builtins.html#g_rade" class="c-builtin">g̲rade</a> <a href="builtins.html#n_eg" class="c-builtin">n̲eg</a> <a href="demos-advent-2026-advent-2026.xtl.html#u.c_ounts" class="c-userfunc">ᵘc̲ounts</a> v <span class="c-depth0">}</span></span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a></span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a><span class="c-doc">⍝│</span><span class="c-doc"> u:l_east v: the product of the three least frequent numbers that</span></span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a><span class="c-doc">⍝│</span><span class="c-doc"> occur: a count of 0 is made larger than any count (TinyAPL's ∞@0).</span></span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a><span class="c-userfunc">ᵘl̲east</span> ← <span class="c-depth0">{</span> v → c ← <a href="demos-advent-2026-advent-2026.xtl.html#u.c_ounts" class="c-userfunc">ᵘc̲ounts</a> v</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>  <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="builtins.html#g_rade" class="c-builtin">g̲rade</a> c <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> v<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> c <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> <span class="c-depth0">}</span></span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a></span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a><span class="c-comment">⍝</span><span class="c-comment"> How often 1 to 9 occur, then part 1 and part 2 (15 and 48 here).</span></span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a><a href="demos-advent-2026-advent-2026.xtl.html#u.c_ounts" class="c-userfunc">ᵘc̲ounts</a> <a href="demos-advent-2026-advent-2026.xtl.html#numbers">numbers</a></span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a><a href="demos-advent-2026-advent-2026.xtl.html#u.m_ost" class="c-userfunc">ᵘm̲ost</a> <a href="demos-advent-2026-advent-2026.xtl.html#numbers">numbers</a></span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a><a href="demos-advent-2026-advent-2026.xtl.html#u.l_east" class="c-userfunc">ᵘl̲east</a> <a href="demos-advent-2026-advent-2026.xtl.html#numbers">numbers</a></span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a></span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a><span class="c-heading">⍝━━</span><span class="c-heading"> Day 2: steps round a wheel of six colors</span></span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a><span class="c-comment">⍝</span><span class="c-comment"> TinyAPL:  s‿t ← 'roygbv'‿'rvbgyo'</span></span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a><span class="c-comment">⍝</span><span class="c-comment">           P1 ← ⦅+/6-6|·-⌺0⍪s∘⍳⦆   P2 ← P1∘⦅t⋵⌿⊣⦆</span></span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a><span class="c-comment">⍝</span><span class="c-comment"> s⍳ places each letter on the wheel, 0⍪ starts before r, -⌺ subtracts</span></span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a><span class="c-comment">⍝</span><span class="c-comment"> each place from the one before it, 6-6| turns that into steps forward</span></span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a><span class="c-comment">⍝</span><span class="c-comment"> (1 to 6: the same color again is a full turn). Part 2 regroups the</span></span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a><span class="c-comment">⍝</span><span class="c-comment"> letters in t's order first: (t⋵y)⌿t repeats each letter of t as</span></span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a><span class="c-comment">⍝</span><span class="c-comment"> often as it occurs, which is the letters sorted by their place in t.</span></span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a></span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a><span class="c-doc">⍝│</span><span class="c-doc"> colors: day 2's sample input (yours in its place).</span></span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a>colors ← <span class="c-string">&quot;roygbvvr&quot;</span></span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a></span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a><span class="c-doc">⍝│</span><span class="c-doc"> wheel: the six colors in order round the wheel.</span></span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>wheel ← <span class="c-string">&quot;roygbv&quot;</span></span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a></span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a><span class="c-doc">⍝│</span><span class="c-doc"> regroup: the order of part 2.</span></span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a>regroup ← <span class="c-string">&quot;rvbgyo&quot;</span></span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a></span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a><span class="c-doc">⍝│</span><span class="c-doc"> u:s_teps y: the steps forward round the wheel from before r to each</span></span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a><span class="c-doc">⍝│</span><span class="c-doc"> letter of y in turn, summed.</span></span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a><span class="c-userfunc">ᵘs̲teps</span> ← <span class="c-depth0">{</span> y → p ← <span class="c-number">0</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-advent-2026-advent-2026.xtl.html#wheel">wheel</a> <a href="builtins.html#i_ndexOf" class="c-builtin">i̲ndexOf</a> y</span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a>  <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">6</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> p<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> p<span class="c-depth1">)</span> <a href="builtins.html#m_od" class="c-builtin">m̲od</a> <span class="c-number">6</span> <span class="c-depth0">}</span></span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a></span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a><span class="c-doc">⍝│</span><span class="c-doc"> u:r_egrouped y: the letters of y in the order of regroup, each as</span></span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a><span class="c-doc">⍝│</span><span class="c-doc"> often as it occurs (a stable sort by place in regroup).</span></span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a><span class="c-userfunc">ᵘr̲egrouped</span> ← <span class="c-depth0">{</span> y → <span class="c-depth1">(</span><a href="builtins.html#g_rade" class="c-builtin">g̲rade</a> <a href="demos-advent-2026-advent-2026.xtl.html#regroup">regroup</a> <a href="builtins.html#i_ndexOf" class="c-builtin">i̲ndexOf</a> y<span class="c-depth1">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> y <span class="c-depth0">}</span></span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a></span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a><span class="c-comment">⍝</span><span class="c-comment"> Part 1, the letters regrouped, and part 2 (13, rrvvbgyo and 38 here).</span></span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a><a href="demos-advent-2026-advent-2026.xtl.html#u.s_teps" class="c-userfunc">ᵘs̲teps</a> <a href="demos-advent-2026-advent-2026.xtl.html#colors">colors</a></span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a><a href="demos-advent-2026-advent-2026.xtl.html#u.r_egrouped" class="c-userfunc">ᵘr̲egrouped</a> <a href="demos-advent-2026-advent-2026.xtl.html#colors">colors</a></span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a><a href="demos-advent-2026-advent-2026.xtl.html#u.s_teps" class="c-userfunc">ᵘs̲teps</a> <a href="demos-advent-2026-advent-2026.xtl.html#u.r_egrouped" class="c-userfunc">ᵘr̲egrouped</a> <a href="demos-advent-2026-advent-2026.xtl.html#colors">colors</a></span>
+</div>
+</main>
+</body>
+</html>

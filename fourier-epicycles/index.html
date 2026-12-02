@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fourier Epicycles</title>
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-demos/fourier-epicycles/fourier-epicycles-web-2bc9b71c21825750.js';
+
+const wasm = await init({ module_or_path: '/X_eTaL-demos/fourier-epicycles/fourier-epicycles-web-bbd6418d5d4b7c9_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <link rel="icon" href="/X_eTaL-demos/fourier-epicycles/favicon-a7e9c2eccfa36f8d.ico" integrity="sha384-psp9J9hB8eK8eobi4th1YJDd8JrFRVFf4iDjuwNF8q5kIno0W8ZwGC5ZzrqyfYpY"/>
+  <link rel="stylesheet" href="/X_eTaL-demos/fourier-epicycles/microscope-b1af3913cedfcf76.css" integrity="sha384-e0tnGAQwZusBnV8b5CrYLphzusEmxUtfE+5WYEWO3Bb9HlJGUOOmdjxuRpRi9lWE"/>
+<link rel="modulepreload" href="/X_eTaL-demos/fourier-epicycles/fourier-epicycles-web-2bc9b71c21825750.js" crossorigin="anonymous" integrity="sha384-mblNiL29BSh5cO1nzMPk8UyJlHy090VfWObCqUv6VLn0wwhejL6k/yYYKq83Tp9T"><link rel="preload" href="/X_eTaL-demos/fourier-epicycles/fourier-epicycles-web-bbd6418d5d4b7c9_bg.wasm" crossorigin="anonymous" integrity="sha384-49gU0J/Vymn6Ubr165IwWvzz2bDjja5utHI65M7r8t003WZjmUJf0O47FfZsrf4H" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>

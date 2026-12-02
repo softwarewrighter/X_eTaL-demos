@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stencils by Macro</title>
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-demos/stencil-macros/stencil-macros-web-9a52209b815778e4.js';
+
+const wasm = await init({ module_or_path: '/X_eTaL-demos/stencil-macros/stencil-macros-web-ce09b32b3442c38b_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <link rel="icon" href="/X_eTaL-demos/stencil-macros/favicon-a7e9c2eccfa36f8d.ico" integrity="sha384-psp9J9hB8eK8eobi4th1YJDd8JrFRVFf4iDjuwNF8q5kIno0W8ZwGC5ZzrqyfYpY"/>
+  <link rel="stylesheet" href="/X_eTaL-demos/stencil-macros/microscope-b1af3913cedfcf76.css" integrity="sha384-e0tnGAQwZusBnV8b5CrYLphzusEmxUtfE+5WYEWO3Bb9HlJGUOOmdjxuRpRi9lWE"/>
+<link rel="modulepreload" href="/X_eTaL-demos/stencil-macros/stencil-macros-web-9a52209b815778e4.js" crossorigin="anonymous" integrity="sha384-Rnjd2bFfyBmgZPRjgcaHGRs8S+vZ1Al0pf23gQBbyKSvQXjInLCPhNLMJ9XF77xx"><link rel="preload" href="/X_eTaL-demos/stencil-macros/stencil-macros-web-ce09b32b3442c38b_bg.wasm" crossorigin="anonymous" integrity="sha384-KTVjqUOI4bcrW7O3ilMXQhV0dGNH+C9woTK9c/9dN/KpcDuqj+a6Wz02I63r3SMK" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>

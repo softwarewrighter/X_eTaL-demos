@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Langton's Ant</title>
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-demos/langtons-ant/langtons-ant-web-870aca83ca6e87c.js';
+
+const wasm = await init({ module_or_path: '/X_eTaL-demos/langtons-ant/langtons-ant-web-28c58972f6d527fa_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <link rel="icon" href="/X_eTaL-demos/langtons-ant/favicon-a7e9c2eccfa36f8d.ico" integrity="sha384-psp9J9hB8eK8eobi4th1YJDd8JrFRVFf4iDjuwNF8q5kIno0W8ZwGC5ZzrqyfYpY"/>
+  <link rel="stylesheet" href="/X_eTaL-demos/langtons-ant/microscope-b1af3913cedfcf76.css" integrity="sha384-e0tnGAQwZusBnV8b5CrYLphzusEmxUtfE+5WYEWO3Bb9HlJGUOOmdjxuRpRi9lWE"/>
+<link rel="modulepreload" href="/X_eTaL-demos/langtons-ant/langtons-ant-web-870aca83ca6e87c.js" crossorigin="anonymous" integrity="sha384-EGB6P3VBiSI4+UrrPVQLCAQNf1mb5KfD9GxIfCGx2lpxKkYe/IK9W92GOA5i2UI4"><link rel="preload" href="/X_eTaL-demos/langtons-ant/langtons-ant-web-28c58972f6d527fa_bg.wasm" crossorigin="anonymous" integrity="sha384-e94E6++AlZRUyS7+Z8+ZjDih7Xfrquh3BlJNcaYdCvBczBNaz7kGfli2JrqygpdU" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
