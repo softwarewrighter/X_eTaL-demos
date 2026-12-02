@@ -1,0 +1,9 @@
+number = 6
+slug = "advent-2026"
+status = "completed"
+description = "Advent of Code 2026 days 1 and 2 as a command-line demo, after codereport's T..."
+role = "production"
+context_files = []
+created_at = "2026-12-02T19:25:05"
+completed_at = "2026-12-02T19:25:05"
+commits = ["654b63d74cbc38b7e113055b4fb60609af6e3251"]

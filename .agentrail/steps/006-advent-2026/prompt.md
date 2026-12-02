@@ -1,0 +1,1 @@
+Advent of Code 2026 days 1 and 2 as a command-line demo, after codereport's TinyAPL, data inline (the user, 2026-12-02).

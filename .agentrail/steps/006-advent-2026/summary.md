@@ -1,0 +1,1 @@
+demos/advent-2026: days 1 and 2 in X_eTaL after TinyAPL, inline samples, README with TinyAPL as pictures and tinyapl.txt; baseline blessed
