@@ -104,6 +104,10 @@ serve slug port="8413": xetal
 tape slug:
     cd demos/{{slug}} && vhs demo.tape
 
+# Draw a demo's README pictures of its X_eTaL as rendered (demos/SLUG/images.sh, with scripts/code-image.sh)
+code-images slug: xetal
+    demos/{{slug}}/images.sh
+
 # Screenshot every demo (from the built pages/) into demos/<slug>/screenshot.png
 screenshots *slugs:
     scripts/screenshots.sh "$@"

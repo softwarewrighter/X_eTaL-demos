@@ -22,21 +22,18 @@ TinyAPL's histogram counts how often each number 1, 2, ... occurs;
 grade down (part 1) or grade up (part 2) orders the numbers by count,
 take keeps three and a product reduction multiplies them; in part 2
 the counts of 0 are replaced by infinity first, so numbers that never
-occur go last. In X_eTaL:
+occur go last. In X_eTaL, as it is drawn (the pictures in this page
+are made from `advent-2026.xtl` by `just code-images advent-2026`; the
+program file holds the same code as typed, in ASCII):
 
-```
-u:c_ounts := { v -> '+ r_/_2 (r_ange 'm_ax r_/ v) '= t_able v }
-u:m_ost   := { v -> '* r_/ 3 t_ake g_rade n_eg u:c_ounts v }
-u:l_east  := { v -> c := u:c_ounts v
-  '* r_/ 3 t_ake g_rade c + (1 + t_ally v) * c = 0 }
-```
+<img src="xetal-day1.png" alt="Day 1 in X_eTaL: the sample, counts, most and least" width="678">
 
 | TinyAPL | X_eTaL | Why |
 | ------- | ------ | --- |
-| histogram | `'+ r_/_2 (r_ange 'm_ax r_/ v) '= t_able v` | each number 1 to the largest against every item, each row summed |
-| grade down | `g_rade n_eg` | the grade of the negated counts; both are stable, so ties go to the smaller number |
-| zero counts to infinity | `c + (1 + t_ally v) * c = 0` | X_eTaL's Ints have no infinity: a count larger than any real one does the same |
-| take three, product | `3 t_ake`, `'* r_/` | the same |
+| histogram | <img src="xetal-histogram.png" alt="counts: each number against every item, summed" height="40"> | each number 1 to the largest against every item, each row summed |
+| grade down | <img src="xetal-grade-down.png" alt="grade of the negation" height="40"> | the grade of the negated counts; both are stable, so ties go to the smaller number |
+| zero counts to infinity | <img src="xetal-infinity.png" alt="zero counts made larger than any count" height="40"> | X_eTaL's Ints have no infinity: a count larger than any real one does the same |
+| take three, product | <img src="xetal-take-product.png" alt="take three, times reduce" height="40"> | the same |
 
 On the sample `3 1 4 1 5 9 2 6 5 3 5`: the counts are
 `2 1 2 1 3 1 0 0 1`, part 1 is 5 x 1 x 3 = 15 and part 2 is
@@ -57,11 +54,7 @@ counting each letter of `t` in the input and replicating `t` by
 those counts gives the input sorted by each letter's place in `t`. In
 X_eTaL:
 
-```
-u:s_teps     := { y -> p := 0 c_at wheel i_ndexOf y
-  '+ r_/ 6 - ((-1 d_rop p) - 1 d_rop p) m_od 6 }
-u:r_egrouped := { y -> (g_rade regroup i_ndexOf y) s_elect y }
-```
+<img src="xetal-day2.png" alt="Day 2 in X_eTaL: the sample, the wheel, steps and regrouped" width="702">
 
 On the sample `roygbvvr`: part 1 is six single steps, a full turn
 from v to v and one step from v to r, 13; regrouped it is `rrvvbgyo`,
@@ -86,6 +79,7 @@ meaning.
 just run advent-2026          # run the program
 just show advent-2026         # as a notebook: each statement, then its output
 just test-demo advent-2026    # its CLI baseline (reg-rs)
+just code-images advent-2026  # redraw this page's pictures of the code (images.sh)
 ```
 
 ## Workarounds
