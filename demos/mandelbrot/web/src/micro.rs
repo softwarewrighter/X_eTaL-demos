@@ -125,5 +125,8 @@ pub fn orbit(c: (f64, f64), n: usize) -> Result<Vec<(f64, f64)>, String> {
 
 /// The first step at which the orbit is outside the disk of radius 2.
 pub fn escape(orbit: &[(f64, f64)]) -> Option<usize> {
-    orbit.iter().position(|(a, b)| !(a * a + b * b <= 4.0))
+    orbit.iter().position(|(a, b)| {
+        let r = a * a + b * b;
+        r > 4.0 || r.is_nan()
+    })
 }

@@ -283,8 +283,8 @@ pub fn direct_acc(b: &Bodies, ph: &Physics) -> (Vec<f64>, Vec<f64>) {
         for j in (0..n).rev() {
             let (dx, dy) = (b.x[i] - b.x[j], b.y[i] - b.y[j]);
             let w = ph.g * b.m[j] / (dx * dx + dy * dy + ph.eps2).powf(1.5);
-            sx = dx * w + sx;
-            sy = dy * w + sy;
+            sx += dx * w;
+            sy += dy * w;
         }
         ax[i] = -sx;
         ay[i] = -sy;

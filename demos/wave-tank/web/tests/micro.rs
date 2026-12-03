@@ -9,10 +9,11 @@ fn the_page_runs_the_command_line_programs_sections() {
 
 #[test]
 fn every_scene_runs() {
-    for i in 0..SCENES.len() {
-        let a = run(&Surface::flat(), i, 3).unwrap_or_else(|e| panic!("{}: {e}", SCENES[i].0));
+    for (i, scene) in SCENES.iter().enumerate() {
+        let name = scene.0;
+        let a = run(&Surface::flat(), i, 3).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert!(a.wall.iter().all(|&w| w == 0.0 || w == 1.0));
-        assert!(a.c2.iter().all(|&c| c > 0.0 && c <= 0.5), "{}: c2 must keep the step stable", SCENES[i].0);
+        assert!(a.c2.iter().all(|&c| c > 0.0 && c <= 0.5), "{name}: c2 must keep the step stable");
     }
 }
 

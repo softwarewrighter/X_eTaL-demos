@@ -8,9 +8,9 @@ fn the_page_runs_the_command_line_programs_core() {
 
 #[test]
 fn all_the_circles_give_the_curve_back() {
-    for i in 0..PRESETS.len() {
-        let a = run(&preset(i)).unwrap_or_else(|e| panic!("{}: {e}", PRESETS[i]));
-        assert!(a.err[N - 1] < 1e-9, "{}: {}", PRESETS[i], a.err[N - 1]);
+    for (i, name) in PRESETS.iter().enumerate() {
+        let a = run(&preset(i)).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert!(a.err[N - 1] < 1e-9, "{name}: {}", a.err[N - 1]);
         for j in [0, N / 3, N - 1] {
             let (x, y) = a.joint(j, N - 1);
             assert!((x - a.curve.x[j]).abs() < 1e-9 && (y - a.curve.y[j]).abs() < 1e-9);

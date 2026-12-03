@@ -6,7 +6,7 @@ use eigencube_web::micro::{inverse, name, run, IMPORT, LIBRARY, SOURCE};
 
 /// The solved cube: nine stickers of each face's own color.
 fn solved() -> Vec<u8> {
-    (1..=6).flat_map(|f| std::iter::repeat(f).take(9)).collect()
+    (1..=6).flat_map(|f| std::iter::repeat_n(f, 9)).collect()
 }
 
 #[test]

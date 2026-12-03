@@ -97,7 +97,7 @@ impl Model {
             self.seed ^= self.seed >> 7;
             self.seed ^= self.seed << 17;
             let m = (self.seed % 12) as u8 + 1;
-            if ms.last().map_or(true, |&l| l != inverse(m)) {
+            if ms.last().is_none_or(|&l| l != inverse(m)) {
                 ms.push(m);
             }
         }

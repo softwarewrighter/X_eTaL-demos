@@ -35,8 +35,8 @@ pub fn surface(u: &[f64], wall: &[f64], src: &[f64]) -> Vec<u8> {
     let mut px = pixels(u, |v| ramp(&DIVERGE, 0.5 + v / 1.2));
     for i in 0..u.len() {
         let c: Option<[u8; 3]> = match (wall[i], src[i]) {
-            (w, _) if w == 0.0 => Some([40, 44, 56]),
-            (_, s) if s == 1.0 => Some([151, 117, 250]),
+            (0.0, _) => Some([40, 44, 56]),
+            (_, 1.0) => Some([151, 117, 250]),
             _ => None,
         };
         if let Some(c) = c {

@@ -76,6 +76,6 @@ fn wireworld_electrons_move() {
     let ww = &rules()[2];
     let b = start(2);
     let s = step(&ww.table, &b, 4).unwrap();
-    assert!(s.next.iter().any(|&v| v == 1), "a head is still running");
+    assert!(s.next.contains(&1), "a head is still running");
     assert_ne!(s.next, b);
 }
