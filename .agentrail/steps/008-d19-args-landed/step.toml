@@ -1,0 +1,9 @@
+number = 8
+slug = "d19-args-landed"
+status = "completed"
+description = "Record that X_eTaL ask D19 (program arguments) landed upstream as []ARGS (X_e..."
+role = "production"
+context_files = []
+created_at = "2026-12-03T01:11:42"
+completed_at = "2026-12-03T01:11:42"
+commits = ["77f726895597ee4d92a6fa31c09020dc9614e0dc"]

@@ -1,0 +1,1 @@
+docs/xetal-asks.md: D19 marked landed in X_eTaL (step 248, 27387883), not yet at the pin bcdd353; the xetal-pipes workaround stays until XETAL_COMMIT moves.
