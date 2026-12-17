@@ -1,8 +1,9 @@
 number = 9
 slug = "xetal-bump-latest"
-status = "in-progress"
+status = "completed"
 description = "User request 2026-12-17: bring the oldest stale repository forward. Pin X_eTa..."
 role = "production"
 context_files = []
 created_at = "2026-12-17T23:08:42"
-commits = []
+completed_at = "2026-12-17T23:44:28"
+commits = ["db4c084908194a7c09b2ebf676ab061e5b1aafc5"]
