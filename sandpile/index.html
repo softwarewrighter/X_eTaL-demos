@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abelian Sandpile</title>
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-demos/sandpile/sandpile-web-4b1c973839edb2b2.js';
+
+const wasm = await init({ module_or_path: '/X_eTaL-demos/sandpile/sandpile-web-d8aac08fc0dfad88_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <link rel="icon" href="/X_eTaL-demos/sandpile/favicon-a7e9c2eccfa36f8d.ico" integrity="sha384-psp9J9hB8eK8eobi4th1YJDd8JrFRVFf4iDjuwNF8q5kIno0W8ZwGC5ZzrqyfYpY"/>
+  <link rel="stylesheet" href="/X_eTaL-demos/sandpile/microscope-b1af3913cedfcf76.css" integrity="sha384-e0tnGAQwZusBnV8b5CrYLphzusEmxUtfE+5WYEWO3Bb9HlJGUOOmdjxuRpRi9lWE"/>
+<link rel="modulepreload" href="/X_eTaL-demos/sandpile/sandpile-web-4b1c973839edb2b2.js" crossorigin="anonymous" integrity="sha384-ilJmTcD7rAsBmSto8LW2HhEjUYLi6508U3dtgryAA+zgx19jG73Ta0cKWCgsYTSP"><link rel="preload" href="/X_eTaL-demos/sandpile/sandpile-web-d8aac08fc0dfad88_bg.wasm" crossorigin="anonymous" integrity="sha384-BDq+NolJ+Y+BiuDZovdUo+D3Y8YPdVwzDNIKVYMgbagQ2DhvT5/aLzf3E3CB0Lxw" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>

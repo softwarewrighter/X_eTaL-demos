@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wave Tank</title>
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-demos/wave-tank/wave-tank-web-36c7cada67ac06af.js';
+
+const wasm = await init({ module_or_path: '/X_eTaL-demos/wave-tank/wave-tank-web-e68409f4564c8823_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <link rel="icon" href="/X_eTaL-demos/wave-tank/favicon-a7e9c2eccfa36f8d.ico" integrity="sha384-psp9J9hB8eK8eobi4th1YJDd8JrFRVFf4iDjuwNF8q5kIno0W8ZwGC5ZzrqyfYpY"/>
+  <link rel="stylesheet" href="/X_eTaL-demos/wave-tank/microscope-b1af3913cedfcf76.css" integrity="sha384-e0tnGAQwZusBnV8b5CrYLphzusEmxUtfE+5WYEWO3Bb9HlJGUOOmdjxuRpRi9lWE"/>
+<link rel="modulepreload" href="/X_eTaL-demos/wave-tank/wave-tank-web-36c7cada67ac06af.js" crossorigin="anonymous" integrity="sha384-mjmxiMVTzLb7Iwdn7b7occw7V4Lv2Q+fwWYUEcG84vYRFfhy+aak2Y7v1QsK57o9"><link rel="preload" href="/X_eTaL-demos/wave-tank/wave-tank-web-e68409f4564c8823_bg.wasm" crossorigin="anonymous" integrity="sha384-CK8XzlEF9vtlWYnPG6X/IfvGozAh4XVPifFeh7bcD81oA1AvDu00TBb4R5BHAqUK" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
