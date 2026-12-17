@@ -2,6 +2,7 @@
 # (all three without a flag), each right-aligned in 8 columns as BSD
 # wc prints them.
 "p:" u_se< "Pipes"
+args := p:a_rgs @
 t := p:r_ead @
 # A word starts where a character that is not blank follows a blank
 # (or starts the text).

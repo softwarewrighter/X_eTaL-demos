@@ -37,6 +37,6 @@ grep -q '<h2>Probe &amp; Co</h2>' "$XETAL_DEMOS_DIR/index.html" \
   || { echo "selftest: the catalog has no card for the demo" >&2; exit 1; }
 ! grep -q 'href="probe/"' "$XETAL_DEMOS_DIR/index.html" \
   || { echo "selftest: the catalog links a demo with no web app" >&2; exit 1; }
-sed -i '' 's/^status = .*/status = "bogus"/' "$XETAL_DEMOS_DIR/probe/demo.toml"
+sed -i.bak 's/^status = .*/status = "bogus"/' "$XETAL_DEMOS_DIR/probe/demo.toml" && rm -f "$XETAL_DEMOS_DIR/probe/demo.toml.bak"
 expect fail "a bad status"
 echo "selftest-demos: ok"

@@ -1,0 +1,8 @@
+number = 9
+slug = "xetal-bump-latest"
+status = "in-progress"
+description = "User request 2026-12-17: bring the oldest stale repository forward. Pin X_eTa..."
+role = "production"
+context_files = []
+created_at = "2026-12-17T23:08:42"
+commits = []

@@ -3,10 +3,6 @@
 ## the line it is on, so a stage chooses or reorders whole lines with
 ## a mask or a grade over those numbers, never a loop over lines.
 
-# The end of the input: X_eTaL cannot yet tell when standard input has
-# ended ([]R_EAD fails, docs/xetal-asks.md), so the stage's wrapper
-# writes this line after the real input.
-end := "<<xetal-end-of-input>>"
 nl := f_irst "\n"
 # One character 0: the mark that the input has ended, and the padding
 # of short lines (it sorts before every other character).
@@ -15,8 +11,11 @@ z := 1 t_ake []U_CHAR 0
 # Whether a text ends with the mark.
 h:e_nded := { t -> (-1 t_ake t) m_atch z }
 
-# One line of standard input with its newline; the mark at the end.
-h:r_ead1 := { @ -> l := []R_EAD @; l m_atch end ? z; l c_at nl }
+# One line of standard input with its newline; the mark once the input
+# has ended ([]R_EAD's io error, trapped; any other error goes on).
+h:r_ead1 := { @ ->
+  '{ @ -> ([]R_EAD @) c_at nl } []T_RAP '{ e -> ([]E_CODE e) m_atch "io" ? []R_ECOVER z; []H_ALT e }
+}
 
 # Up to n lines (the mark at the end once the input has ended): halves
 # read one after the other, so the text is copied about log n times,
@@ -34,6 +33,16 @@ h:r_eadall := { n ->
   h:e_nded a ? -1 d_rop a
   a c_at h:r_eadall 2 * n
 }
+
+# The separator before the next argument: a newline unless it is the last.
+h:s_ep := { b -> 1 < t_ally b ? "\n"; "" }
+
+# Boxed words as one text, a newline between each two.
+h:j_oin := { b -> 0 = t_ally b ? ""; (d_isclose f_irst b) c_at (h:s_ep b) c_at h:j_oin 1 d_rop b }
+
+## The program's arguments ([]ARGS, the words after its file) as one
+## text, one argument per line.
+l:a_rgs := { @ -> h:j_oin []ARGS }
 
 ## Standard input, every line ending in a newline.
 l:r_ead := { @ -> h:r_eadall 64 }

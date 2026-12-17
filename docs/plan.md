@@ -417,6 +417,16 @@ Float`.
 | 3 | tuples-langtons-ant | Done 2026-10-09: `langtons-ant.xtl`'s `u:s_tep` carries `(b, a, d)`, `d` a plain scalar; `u:p_lane` removed. `micro.rs`'s program assembly (`prev`/`next` states via tuple destructuring, no more whole-state `s_elect`), `app.rs`'s panel label, tests, reg goldens and the README updated. Found the Int/Float seed-type gotcha above |
 | 4 | tuples-release | Done 2026-10-09: `docs/xetal-asks.md`'s "A state of several arrays" ask marked fully landed (all four demos); this saga entry added; no stale README mentions found; `just gate`, publish, `just check-live` all clean |
 
+## Saga 11 -- current dependencies (2026-12-17)
+
+The user (2026-12-17): the oldest stale repository of the X_eTaL family
+(X_eTaL-overview's `docs/stale.md`) is brought forward to its latest
+dependencies and re-tested, then X_eTaL takes its open asks.
+
+| # | Step slug | Delivers |
+| - | --------- | -------- |
+| 9 | xetal-bump-latest | X_eTaL pinned at cb58b3de (from bcdd353, 246 commits) and X_eTaL-libraries at 891cc1b (from 1973e9b): every demo's goldens, web tests and browser check pass with no change to a demo's X_eTaL (neither breaking change since bcdd353, locals in functions and the underline on a name's first letter, touched them). Ask D19 (`[]ARGS`) verified: xetal-pipes' stages read their arguments and the end of input themselves (`p:a_rgs`, a trapped `[]R_EAD`), so `bin/xetal-stage` no longer copies the stage, writes an end line or uses `mktemp -t`. Portable on Linux too: `test.sh` re-aligns GNU `wc`'s columns, `selftest-demos.sh` uses `sed -i.bak`; the browser checks run with `CHROME` set to a Linux Chromium. Complex numbers and sorting boxed strings marked declined (the user's policy) |
+
 ## Saga 4 -- deferred (blocked on asks): MOVED to X_eTaL-ML
 
 All four demos below are machine learning: X_eTaL-ML plans them

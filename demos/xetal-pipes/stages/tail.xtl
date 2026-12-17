@@ -1,5 +1,6 @@
 # xetaltail [-n N]: the last N lines of standard input (10 without -n).
 "p:" u_se< "Pipes"
+args := p:a_rgs @
 t := p:r_ead @
 # N: the digits among the arguments (n_umbers would refuse "-n").
 k := f_loor f_irst (n_umbers (args m_ember? []D c_at "\n") r_eplicate args) c_at 10.0

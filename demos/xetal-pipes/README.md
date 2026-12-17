@@ -75,21 +75,16 @@ just tape xetal-pipes            # record demo.gif again (vhs)
 
 ## Workarounds
 
-Four X_eTaL asks (in [`docs/xetal-asks.md`](../../docs/xetal-asks.md));
-`bin/xetal-stage` and `stages/Pipes.xtl` hold the workarounds:
+One X_eTaL ask is still worked around (in
+[`docs/xetal-asks.md`](../../docs/xetal-asks.md)):
 
-- End of input: `[]R_EAD` fails at the end of standard input, and the
-  failure cannot be caught, so the wrapper writes an end line after
-  the input (`<<xetal-end-of-input>>`; `awk 1` first ends a last line
-  that has no newline) and the stage reads until it. Input holding
-  that exact line would end early.
-- Program arguments: `xetal run FILE` takes none, so the wrapper runs
-  a copy of the stage with one line put in front of it,
-  `args := "..."` (one argument per line), and `XETAL_PATH` points at
-  `stages/` so the copy still finds `Pipes.xtl`.
-- `xetal run --context` would carry that line without a copy, but it
-  reads standard input twice (the program's `[]R_EAD` runs once
-  silently, then again).
-- Sorting text: `s_ort` and `g_rade` refuse a list of boxed strings,
-  so the lines are padded into a character matrix, whose rows they do
-  sort.
+- Sorting text: `s_ort` and `g_rade` refuse a list of boxed strings
+  (declined upstream for now: boxes are not ordered), so the lines are
+  padded into a character matrix, whose rows they do sort.
+
+Three asks have landed and their workarounds are gone. Each stage reads
+its arguments itself (`[]ARGS`, joined one per line by `p:a_rgs`) and
+reads standard input until it ends (`[]R_EAD`'s end-of-input error,
+caught by `[]T_RAP` in `Pipes.xtl`), so `bin/xetal-stage` only finds
+the stage and runs it: no copy of the stage, no end line, no
+`--context`.

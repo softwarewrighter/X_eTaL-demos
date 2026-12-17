@@ -2,6 +2,7 @@
 # fixed string). Every position is checked at once: the text's k
 # rotations (k the needle's length) against the needle's characters.
 "p:" u_se< "Pipes"
+args := p:a_rgs @
 t := p:r_ead @
 k := t_ally args
 tt := t c_at k r_eshape "\n"
