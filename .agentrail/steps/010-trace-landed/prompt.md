@@ -1,0 +1,1 @@
+Ask D8 (#13, a per-operation trace) landed in X_eTaL 84af7923 (PR #231): pin X_eTaL there, re-run the gate, verify xetal_play::trace from shared/microscope with a test, mark the ask landed.

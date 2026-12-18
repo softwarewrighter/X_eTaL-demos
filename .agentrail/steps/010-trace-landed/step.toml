@@ -1,0 +1,8 @@
+number = 10
+slug = "trace-landed"
+status = "in-progress"
+description = "Ask D8 (#13, a per-operation trace) landed in X_eTaL 84af7923 (PR #231): pin ..."
+role = "production"
+context_files = []
+created_at = "2026-12-18T00:05:32"
+commits = []
