@@ -1825,6 +1825,7 @@ dependencies = [
  "xetal-report",
  "xetal-step",
  "xetal-store",
+ "xetal-trace",
  "xetal-types",
  "xetal-view",
 ]
@@ -2107,6 +2108,18 @@ name = "xetal-token"
 version = "0.1.0"
 dependencies = [
  "xetal-base",
+]
+
+[[package]]
+name = "xetal-trace"
+version = "0.1.0"
+dependencies = [
+ "xetal-arith",
+ "xetal-base",
+ "xetal-core",
+ "xetal-program",
+ "xetal-step",
+ "xetal-value",
 ]
 
 [[package]]
