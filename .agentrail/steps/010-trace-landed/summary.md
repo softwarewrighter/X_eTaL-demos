@@ -1,0 +1,1 @@
+X_eTaL pinned at c8ed0ab5 (PRs 231 and 232): the per-operation trace (ask D8) landed and is checked by shared/microscope/tests/trace.rs, whose first run found the lost-parenthesis bug fixed in PR 232. just gate passes.
