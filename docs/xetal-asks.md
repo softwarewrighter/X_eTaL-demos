@@ -6,8 +6,8 @@ demos, which moved there; they stay here as the record until X_eTaL-ML
 carries them. This repo does not change X_eTaL: each ask is filed
 here (and taken to `../X_eTaL`), the demo uses the workaround noted
 below or waits, and the workaround is removed when the ask lands in the
-pinned release (`XETAL_COMMIT`, now X_eTaL cb58b3de, main of
-2026-12-17; the open asks were re-checked against it and against
+pinned release (`XETAL_COMMIT`, now X_eTaL c8ed0ab5, main of
+2026-12-18; the open asks were re-checked against it and against
 X_eTaL's ledger, `docs/asks.toml` there, on 2026-12-17). X_eTaL keeps its own
 ledger of these asks (its `docs/asks.md`, D1 to D21).
 
@@ -30,7 +30,7 @@ demos work with that are not asks.
 | declined (the user's policy, 2026-12-16: no new data types in X_eTaL; X_eTaL D5) | feature | Complex numbers | mandelbrot, julia | two Float planes (or two numbers) for the real and imaginary parts |
 | landed (X_eTaL D6: mix, A9, step 147; checked at bcdd353: `m_ix '{ r_ange _r } m_ap 1 2 3` is a 3 by 3 matrix) | feature | Nested arrays: a vector per item. `m_ap` now gives each result boxed, but nothing turns a list of boxes back into a matrix (APL's mix) | mandelbrot (the orbit table) | still two `e_ach` passes, one per part |
 | landed (175acf5, X_eTaL PR #111; pinned at 1998414) | feature | A state of several arrays for `p_ower`: tuples `(board, time)`, taken apart by patterns in bindings and lambda parameters | wave-tank (time), langtons-ant (direction), mandelbrot and julia (counts) | removed from all four: each state is now a tuple, a scalar component a plain scalar, not a plane |
-| open | feature | A per-operation evaluation trace (the planned stepping debugger) exposed through `xetal-play` | the microscope shell (all pages) | pages print chosen intermediate arrays with `r_avel` |
+| landed (X_eTaL D8: step 288, PR 231, and step 289, PR 232, which keeps a parenthesized argument's parentheses; `xetal_play::trace(src, seed, limit)`; verified at c8ed0ab5 by `shared/microscope/tests/trace.rs`) | feature | A per-operation evaluation trace (the planned stepping debugger) exposed through `xetal-play` | the microscope shell (all pages) | none needed now; pages still print chosen intermediate arrays with `r_avel` until a page is moved to the trace |
 | landed (abb8274) | feature | Transpose (`o_\`, and `t_ranspose` with a permutation) | image-pipeline (ky from kx), attention and embedding-explorer (X_eTaL-ML) | removed in image-pipeline: `ky := o_\ kx` |
 | landed (ffd5526) | bug | A condition bound to a name could not be used in arithmetic (`a := 1 2 > 0` then `1 * a`, `f_loat a` or `'+ r_/ a`); a bound condition now stays Bool and converts as T1 says | image-pipeline (masks) | removed: masks are bound as conditions and made Floats where used (`0.7 * f_loat disk`) |
 | landed (4a31ba9; moot since 2026-10-05) | bug | A vendored build reported the outer repo's commit as its own | `xetal --version` from `just xetal` | removed: X_eTaL is now built from a real clone (`work/xetal/` at `XETAL_COMMIT`), which reports its own commit; `scripts/check-xetal.sh` checks it |
@@ -535,6 +535,13 @@ printing chosen expressions (`r_avel` of each), which needs the page
 to know which expressions matter. A trace of each Core application
 with its value, type, shape and source span, exposed through
 `xetal-play`, would let a page step inside any line.
+
+Landed (X_eTaL D8, at c8ed0ab5): `xetal_play::trace` lists each
+operation of the program's own text as it finishes, with its line,
+column, text, printed value and shape (a library's inner operations
+left out). `shared/microscope/tests/trace.rs` checks it on a
+neighbor-count step. Writing it found that a parenthesized argument
+lost its opening parenthesis, fixed in X_eTaL PR 232.
 
 ### Transpose
 
