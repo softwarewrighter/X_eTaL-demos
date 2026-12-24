@@ -1,0 +1,1 @@
+binvis demo live (worktree agent, merged): []B_GET bytes classed by Byte comparisons and the high bit, 256-bin histogram by sort-and-run, per-row entropy, a real 24-bit BMP written with []B_PUT and read back; page with your own file up to 16 KB. Browser golden; ask filed for xetal-play byte files (page uses xetal-store by path). just gate ok.
