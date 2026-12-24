@@ -1,0 +1,1 @@
+xor-patterns demo live: bitwise expressions over row/column index matrices (XOR texture, Sierpinski = Pascal mod 2, munching squares), editable expression, pixel bit inspector via u:b_its; native tests, CLI and browser goldens; just gate ok. Fixed check-warnings.sh empty-array bug on bash 3.2. Screenshot taken with sips (no ImageMagick on this machine).

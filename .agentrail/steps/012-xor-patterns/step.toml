@@ -1,8 +1,9 @@
 number = 12
 slug = "xor-patterns"
-status = "in-progress"
+status = "completed"
 description = "New demo demos/xor-patterns: bitwise operations (B34: b_itAnd, b_itXor, s_hif..."
 role = "production"
 context_files = []
 created_at = "2026-12-24T13:49:04"
-commits = []
+completed_at = "2026-12-24T14:17:01"
+commits = ["a6d2def55a8e2d2e44ed2c2a0279b21dafd901b1"]
