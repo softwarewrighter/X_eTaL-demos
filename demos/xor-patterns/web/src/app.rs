@@ -12,7 +12,7 @@ use microscope::chrome::{about, chip, footer, header, notice, panel};
 use microscope::color::{field, mask};
 use microscope::source::code;
 
-use crate::micro::{binary, bits_of, Picture, PRESETS, SIZES};
+use crate::micro::{binary, bits_of, uses_t, Picture, PRESETS, SIZES};
 use crate::model::{Action, Model};
 use crate::view::{source, Stage, STAGES};
 
@@ -56,6 +56,8 @@ fn controls(m: &UseReducerHandle<Model>) -> Html {
         let v = e.target_unchecked_into::<HtmlSelectElement>().value();
         d.dispatch(Action::Size(v.parse().unwrap_or(128)));
     });
+    let timed = uses_t(&m.ask.formula);
+    let hint = if timed { "t is a number the pattern uses; Play counts it up" } else { "This pattern does not use t: write t in it (for example t > x b_itXor y) to animate it" };
     let d = m.dispatcher();
     let time = Callback::from(move |e: InputEvent| {
         let v = e.target_unchecked_into::<HtmlInputElement>().value();
@@ -72,9 +74,9 @@ fn controls(m: &UseReducerHandle<Model>) -> Html {
                 { for SIZES.iter().map(|&n| html! {
                     <option value={n.to_string()} selected={m.ask.n == n}>{format!("{n} by {n}")}</option> }) }
             </select>
-            <button onclick={act(m, || Action::TogglePlay)}>{ if m.playing { "Pause" } else { "Play: t counts up" } }</button>
-            <label>{"t "}<input type="range" min="0" max={m.ask.n.to_string()} value={m.ask.t.to_string()} oninput={time} aria-label="t" /></label>
-            <span class="gen">{format!("t = {}; {} pixels; X_eTaL ran in {:.0} ms", m.ask.t, m.ask.n * m.ask.n, m.ms)}</span>
+            <button onclick={act(m, || Action::TogglePlay)} disabled={!timed} title={hint}>{ if m.playing { "Pause" } else { "Play: t counts up" } }</button>
+            <label title={hint}>{"t "}<input type="range" min="0" max={m.ask.n.to_string()} value={m.ask.t.to_string()} oninput={time} disabled={!timed} aria-label="t" /></label>
+            <span class="gen">{ if timed { format!("t = {}; ", m.ask.t) } else { String::new() } }{format!("{} pixels; X_eTaL ran in {:.0} ms", m.ask.n * m.ask.n, m.ms)}</span>
         </div>
     }
 }

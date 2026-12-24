@@ -1,0 +1,1 @@
+User report 2026-12-24: on the xor-patterns page, Play (t counts up) and the t slider are enabled for every pattern, though only some use t. Enable them only when the expression mentions t (a word t, not a letter inside a name), stop Play when the pattern stops using t; drop Preset.moves in favor of that test; tests; gate; publish.

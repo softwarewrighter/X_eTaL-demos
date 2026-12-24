@@ -5,7 +5,7 @@ use std::rc::Rc;
 use microscope::run::now;
 use yew::Reducible;
 
-use crate::micro::{program, run, Ask, Picture, PRESETS};
+use crate::micro::{program, run, uses_t, Ask, Picture, PRESETS};
 use crate::view::Stage;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -79,12 +79,13 @@ impl Reducible for Model {
             Action::Preset(i) => {
                 let p = PRESETS[i % PRESETS.len()];
                 let ask = Ask { formula: p.formula.into(), ..m.ask.clone() };
-                Model { preset: Some(i), playing: p.moves, focus: Stage::Pattern, ..m }.with(ask)
+                Model { preset: Some(i), playing: uses_t(p.formula), focus: Stage::Pattern, ..m }.with(ask)
             }
             Action::Formula(f) => {
                 let preset = PRESETS.iter().position(|p| p.formula == f.trim());
+                let playing = m.playing && uses_t(&f);
                 let ask = Ask { formula: f, ..m.ask.clone() };
-                Model { preset, focus: Stage::Pattern, ..m }.with(ask)
+                Model { preset, playing, focus: Stage::Pattern, ..m }.with(ask)
             }
             Action::Size(n) => {
                 let (r, c) = m.ask.pixel;
@@ -99,7 +100,7 @@ impl Reducible for Model {
                 let ask = Ask { pixel: (r, c), ..m.ask.clone() };
                 Model { focus: Stage::Bits, ..m }.with(ask)
             }
-            Action::TogglePlay => Model { playing: !m.playing, ..m },
+            Action::TogglePlay => Model { playing: !m.playing && uses_t(&m.ask.formula), ..m },
             Action::Tick => {
                 let ask = Ask { t: (m.ask.t + 1) % (m.ask.n + 1), ..m.ask.clone() };
                 m.with(ask)

@@ -56,6 +56,10 @@ Three things the pictures reveal:
   at time t each row has exactly t pixels lit; the page's tests check
   it.
 
+Play and the t slider are enabled only for a pattern that uses t
+(munching squares, the XOR under a mask t, or any expression you
+write with a t in it); the rest do not change with t.
+
 The page draws a 0 / 1 pattern as a mask and any other values on a
 color ramp from the smallest to the largest. 256 by 256 (65,536
 pixels) takes about 15 ms natively.

@@ -1,4 +1,4 @@
-use xor_patterns_web::micro::{binary, bits_of, core, program, run, Ask, PRESETS, SOURCE};
+use xor_patterns_web::micro::{binary, bits_of, core, program, run, uses_t, Ask, PRESETS, SOURCE};
 
 fn ask(n: usize, t: usize, formula: &str) -> Ask {
     Ask { n, t, formula: formula.into(), pixel: (5, 10) }
@@ -83,4 +83,26 @@ fn every_preset_runs_on_every_size() {
 fn a_bad_pattern_is_an_error() {
     assert!(run(&ask(16, 0, "x b_itXor")).is_err());
     assert!(run(&ask(16, 0, "5")).is_err(), "one number for the whole grid");
+}
+
+#[test]
+fn only_a_pattern_with_the_word_t_moves() {
+    assert!(uses_t("t > x b_itXor y"));
+    assert!(uses_t("0 = t b_itAnd x b_itXor y"));
+    assert!(uses_t("(t+x) m_od 7"));
+    assert!(!uses_t("x b_itXor y"), "the t inside b_itXor is not t");
+    assert!(!uses_t("1 b_itAnd 3 s_hiftRight x b_itXor y"));
+    assert!(!uses_t("tx + y"));
+    let moving: Vec<&str> = PRESETS.iter().filter(|p| uses_t(p.formula)).map(|p| p.name).collect();
+    assert_eq!(moving, ["Munching squares", "XOR under a mask t"]);
+}
+
+#[test]
+fn t_changes_the_picture_only_when_used() {
+    let a = run(&ask(32, 3, "t > x b_itXor y")).unwrap();
+    let b = run(&ask(32, 9, "t > x b_itXor y")).unwrap();
+    assert_ne!(a.values, b.values);
+    let c = run(&ask(32, 3, "x b_itXor y")).unwrap();
+    let d = run(&ask(32, 9, "x b_itXor y")).unwrap();
+    assert_eq!(c.values, d.values);
 }

@@ -16,24 +16,30 @@ pub fn core() -> &'static str {
     section(SOURCE, CORE_START, CORE_END)
 }
 
-/// A named pattern: its expression, and whether it moves with t.
+/// A named pattern and its expression.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Preset {
     pub name: &'static str,
     pub formula: &'static str,
-    pub moves: bool,
 }
 
 pub const PRESETS: &[Preset] = &[
-    Preset { name: "XOR texture", formula: "x b_itXor y", moves: false },
-    Preset { name: "Sierpinski triangle", formula: "0 = y b_itAnd x", moves: false },
-    Preset { name: "Munching squares", formula: "t > x b_itXor y", moves: true },
-    Preset { name: "XOR under a mask t", formula: "0 = t b_itAnd x b_itXor y", moves: true },
-    Preset { name: "OR texture", formula: "x b_itOr y", moves: false },
-    Preset { name: "One bit of the XOR", formula: "1 b_itAnd 3 s_hiftRight x b_itXor y", moves: false },
-    Preset { name: "XOR, mod 9", formula: "(x b_itXor y) m_od 9", moves: false },
-    Preset { name: "A bit of the product", formula: "0 = 32 b_itAnd x * y", moves: false },
+    Preset { name: "XOR texture", formula: "x b_itXor y" },
+    Preset { name: "Sierpinski triangle", formula: "0 = y b_itAnd x" },
+    Preset { name: "Munching squares", formula: "t > x b_itXor y" },
+    Preset { name: "XOR under a mask t", formula: "0 = t b_itAnd x b_itXor y" },
+    Preset { name: "OR texture", formula: "x b_itOr y" },
+    Preset { name: "One bit of the XOR", formula: "1 b_itAnd 3 s_hiftRight x b_itXor y" },
+    Preset { name: "XOR, mod 9", formula: "(x b_itXor y) m_od 9" },
+    Preset { name: "A bit of the product", formula: "0 = 32 b_itAnd x * y" },
 ];
+
+/// Whether the expression uses t: a word t on its own, not the letter
+/// inside a name such as b_itXor. Only then do Play and the t slider
+/// change the picture.
+pub fn uses_t(formula: &str) -> bool {
+    formula.split(|c: char| !(c.is_alphanumeric() || c == '_')).any(|w| w == "t")
+}
 
 /// The grid sizes the page offers (powers of two, so the XOR of two
 /// coordinates is again a coordinate).
