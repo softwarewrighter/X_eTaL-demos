@@ -1,0 +1,70 @@
+#!/usr/bin/env xetal
+## Typed data. planets.xtln is a table in X_eTaL's own notation for
+## data: one column per field, each with its element type. []X_GET
+## reads it with the type of an example the program gives (schema,
+## below): that type is fixed where the program is compiled, and the
+## file must match it, field names, element types and ranks, or the read
+## is an error naming the file, the entry and what differs. Then a
+## pipeline, written in pipeline order with t_hen, derives Kepler's
+## ratio (period squared over distance cubed, in years and AU: about 1
+## for every body), sorts by distance, keeps the planets and draws a
+## bar chart of their periods.
+## Run it with "xetal run demos/typed-data/typed-data.xtl". The live
+## page reads the same table from text you can edit (with []X_READ):
+## https://softwarewrighter.github.io/X_eTaL-demos/typed-data/
+
+# -- the schema and the stages of the pipeline --------------------------
+## schema: an example of the table the program reads: its field names
+## and types (Box Char for texts, Float, Int), never its values.
+schema := (("name", "" ""), ("kind", "" ""), ("au", 0.0 0.0), ("years", 0.0 0.0), ("radiusKm", 0 0))
+## u:w_ithRatio t: the table with a sixth column derived, Kepler's
+## ratio P^2 / a^3 (P in years, a in AU), 1 for Earth by the units.
+u:w_ithRatio := { ((nk, n), (kk, k), (ak, a), (pk, p), (rk, r)) -> ((nk, n), (kk, k), (ak, a), (pk, p), (rk, r), ("ratio", (p * p) / a * a * a)) }
+## u:r_ows i t: the rows at positions i (from 1) of every column.
+u:r_ows := { i ((nk, n), (kk, k), (ak, a), (pk, p), (rk, r), (qk, q)) -> ((nk, i s_elect n), (kk, i s_elect k), (ak, i s_elect a), (pk, i s_elect p), (rk, i s_elect r), (qk, i s_elect q)) }
+## u:a_u t: the distance column.
+u:a_u := { (_, _, (_, a), _, _, _) -> a }
+## u:k_ind t: the kind column.
+u:k_ind := { (_, (_, k), _, _, _, _) -> k }
+## u:b_yDistance t: the rows sorted by distance from the Sun.
+u:b_yDistance := { t -> (g_rade u:a_u t) u:r_ows t }
+## u:p_lanets t: the rows whose kind is not dwarf.
+u:p_lanets := { t -> (w_here n_ot (u:k_ind t) m_ember? e_nclose "dwarf") u:r_ows t }
+## u:b_ars p: a bar's length for each period, ten characters a decade
+## from 0.1 year (a log scale).
+u:b_ars := { p -> 0 m_ax c_eiling 10 * 1 + (l_og p) / l_og 10 }
+## u:t_ext v: the numbers of v as a column of text, two spaces before
+## each (a matrix, a row per item).
+u:t_ext := { v -> m_ix '{ "  " c_at f_ormat _r } m_ap v }
+## u:c_hart t: the periods as a bar chart, a row per body: its name,
+## its bar and its period.
+u:c_hart := { ((_, n), _, _, (_, p), _, _) -> (m_ix n) c_at_2 (f_irst "|") c_at_2 ((1 + (u:b_ars p) '> t_able o_ffsets 'm_ax r_/ u:b_ars p) s_elect " #") c_at_2 u:t_ext p }
+## u:g_roups t: one row per kind: how many bodies, and their mean ratio.
+u:g_roups := { (_, (_, k), _, _, _, (_, q)) -> ({ m -> (("kind", u_nique k), ("count", '+ r_/_2 0 + m), ("ratio", ((f_loat 0 + m) '+ '* i_nner q) / f_loat '+ r_/_2 0 + m)) })_ (u_nique k) '= t_able k }
+## u:p_repared t: the ratio derived, then the rows sorted by distance.
+u:p_repared := { t -> 'u:w_ithRatio 'u:b_yDistance t_hen t }
+## u:p_ipeline t: prepared, then only the planets kept.
+u:p_ipeline := { t -> 'u:p_repared 'u:p_lanets t_hen t }
+# -- end of the core ---------------------------------------------------
+
+# The table, read when the program runs, with schema's type.
+body := ("planets.xtln", "body") []X_GET schema
+
+# Every body by distance, with Kepler's ratio P^2 / a^3: about 1 for
+# each, rocky, giant or dwarf, from 0.39 AU (Mercury) to 68 (Eris).
+({ ((_, n), _, (_, a), _, _, (_, q)) -> (m_ix n) c_at_2 (u:t_ext a) c_at_2 u:t_ext (f_loat r_ound 10000 * q) / 10000 })_ u:p_repared body
+
+# The pipeline, in pipeline order: derive, sort, keep the planets, chart.
+# The bars are on a log scale, ten characters a decade.
+'u:p_ipeline 'u:c_hart t_hen body
+
+# By kind: how many bodies, and the mean ratio of each kind.
+({ ((_, k), (_, c), (_, q)) -> (m_ix k) c_at_2 (u:t_ext c) c_at_2 u:t_ext (f_loat r_ound 10000 * q) / 10000 })_ 'u:p_repared 'u:g_roups t_hen body
+
+# A file that does not match the schema is an error naming what
+# differs. u:c_heck traps it ([]T_RAP) and gives its code and message.
+u:c_heck := { f -> '{ @ -> ({ _u -> "matches the schema" })_ (f, "body") []X_GET schema } []T_RAP '{ e -> []R_ECOVER ([]E_CODE e) c_at ": " c_at []E_MESSAGE e } }
+u:c_heck "planets.xtln"
+u:c_heck "wrong/radius-float.xtln"
+u:c_heck "wrong/word.xtln"
+u:c_heck "wrong/renamed.xtln"

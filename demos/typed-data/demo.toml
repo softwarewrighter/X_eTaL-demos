@@ -1,0 +1,12 @@
+# One demo's description: read by scripts/demos.py for the tests, the
+# README's demo list and the live catalog (pages/index.html).
+slug = "typed-data"
+title = "Typed data"
+summary = "A table of the planets in X_eTaL's own notation for data, read with the type the program gives (a word for a number, a Float for an Int or a renamed field is an error naming what differs), then a pipeline in pipeline order that derives Kepler's ratio P^2 / a^3, about 1 for every body, sorts, filters and charts; edit the data and break a type."
+wiki = "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion"
+idea = "The program states the table it expects as an example value, so the data is checked against the program's types once, at the door, and every stage after it is ordinary typed array code."
+line = "body := (\"planets.xtln\", \"body\") []X_GET schema"
+concepts = ["typed data files", ".xtln", "tuples and tables", "t_hen pipelines", "traps"]
+status = "live"
+order = 60
+needs = []

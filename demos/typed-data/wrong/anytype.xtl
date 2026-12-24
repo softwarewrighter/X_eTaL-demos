@@ -1,0 +1,8 @@
+#!/usr/bin/env xetal
+# Not one of the demo's programs (it is refused on purpose): []X_GET
+# inside a function that takes an example of any type. The type to read
+# with is not known where the program is compiled, so the program is
+# refused before it runs: the line printed first never prints.
+"this line never prints"
+u:r_eadAny := { f e -> (f, "body") []X_GET e }
+"../planets.xtln" u:r_eadAny 0

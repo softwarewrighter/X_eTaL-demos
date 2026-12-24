@@ -1,0 +1,13 @@
+## A deliberately wrong copy of ../planets.xtln: the field years renamed period.
+## typed-data.xtl reads it to show the error X_eTaL gives.
+
+## The bodies: name, kind (rocky, giant or dwarf), mean distance from
+## the Sun in AU, orbital period in years, mean radius in km.
+## table
+body := (
+  ("name", "Ceres" "Earth" "Eris" "Jupiter" "Mars" "Mercury" "Neptune" "Pluto" "Saturn" "Uranus" "Venus"),
+  ("kind", "dwarf" "rocky" "dwarf" "giant" "rocky" "rocky" "giant" "dwarf" "giant" "giant" "rocky"),
+  ("au", 2.7675 1.0 67.86 5.2029 1.5237 0.3871 30.069 39.482 9.5371 19.191 0.7233),
+  ("period", 4.601 1.0 559.07 11.862 1.8809 0.2408 164.79 247.94 29.457 84.011 0.6152),
+  ("radiusKm", 470 6371 1163 69911 3390 2440 24622 1188 58232 25362 6052)
+)

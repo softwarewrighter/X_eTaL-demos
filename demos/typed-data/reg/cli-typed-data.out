@@ -1,0 +1,26 @@
+Mercury  0.3871  0.9996
+Venus    0.7233  1.0002
+Earth    1.0     1.0   
+Mars     1.5237  1.0001
+Ceres    2.7675  0.9987
+Jupiter  5.2029  0.999 
+Saturn   9.5371  1.0003
+Uranus   19.191  0.9986
+Neptune  30.069  0.9989
+Pluto    39.482  0.9988
+Eris     67.86   1.0002
+Mercury|####                               0.2408
+Venus  |########                           0.6152
+Earth  |##########                         1.0   
+Mars   |#############                      1.8809
+Jupiter|#####################              11.862
+Saturn |#########################          29.457
+Uranus |##############################     84.011
+Neptune|#################################  164.79
+rocky  4  1.0   
+dwarf  3  0.9993
+giant  4  0.9992
+matches the schema
+xtln-type: wrong/radius-float.xtln: entry `body`: the file has type ((Char, Box Char), (Char, Box Char), (Char, Float), (Char, Float), (Char, Float)), the program reads ((Char, Box Char), (Char, Box Char), (Char, Float), (Char, Float), (Char, Int))
+xtln: wrong/word.xtln:12: expected `)` (or `,` between a tuple's parts)
+xtln-type: wrong/renamed.xtln: entry `body`: the field `period` where the example has `years`
