@@ -1,0 +1,1 @@
+X_eTaL's agent (2026-12-24): the point-free typing ask is declined as X_eTaL D23 (0b2bc671), by design (T6: only a lambda bound once to a name is generic; T5: top-level numbers default to Int). Mark the docs/xetal-asks.md entry declined (X_eTaL D23, T6) and say in demos/typed-data/README.md that the named argument is the language rule, not a workaround. No pin move.

@@ -142,12 +142,18 @@ orbit's semi-major axis), sidereal period and mean radius, rounded.
 
 ## Workarounds
 
-- The pipeline's named stages are written as functions of their table
-  (`u:p_repared := { t -> 'u:w_ithRatio 'u:b_yDistance t_hen t }`), not
-  point-free (`u:p_repared := 'u:w_ithRatio 'u:b_yDistance t_hen`):
-  the point-free definition has its numbers defaulted to Int where it is
-  defined, so applying it to the table's Float columns is a type error.
 - A stage takes the whole table apart and builds it again, column by
   column (`u:r_ows`): the row macros (`k_eepRows<`, `o_rderRows<`)
   work on a tuple of bare columns, not on the `("name", column)` pairs
   the file's table is made of.
+
+## Why the stages name their argument
+
+The pipeline's named stages are written as functions of their table,
+`u:p_repared := { t -> 'u:w_ithRatio 'u:b_yDistance t_hen t }`, not
+point-free (`u:p_repared := 'u:w_ithRatio 'u:b_yDistance t_hen`). This
+is X_eTaL's rule, not a workaround: only a lambda bound once to a name
+is generic, so it takes the table whatever its number types; any other
+value, an application such as `'f 'g t_hen` included, has one type, and
+at the top level its numbers default to Int, so the point-free stage
+would refuse the table's Float columns.
