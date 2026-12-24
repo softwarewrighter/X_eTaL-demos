@@ -1,0 +1,1 @@
+typed-data demo live (worktree agent, merged): planets.xtln read by []X_GET (types fixed where compiled), t_hen pipeline derives Kepler's P^2/a^3 (within 0.15% of 1), filters, charts, groups; page uses []X_READ on an editable table, refuses a wrong type. Saga 12 done in docs/plan.md; 5 asks filed; README status rewritten. just gate ok.
