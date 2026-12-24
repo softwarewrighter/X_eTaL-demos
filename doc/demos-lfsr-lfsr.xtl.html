@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/lfsr/lfsr.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>/Users/mike/github/softwarewrighter/X_eTaL-demos/work/libraries/libs/Eigencube/src/</h3>
+<ul>
+<li><a href="Users-mike-github-softwarewrighter-X_eTaL-demos-work-libraries-libs-Eigencube-src-Eigencube.xtl.html">Eigencube.xtl</a></li>
+</ul>
+<h3>demos/advent-2026/</h3>
+<ul>
+<li><a href="demos-advent-2026-advent-2026.xtl.html">advent-2026.xtl</a></li>
+</ul>
+<h3>demos/binvis/</h3>
+<ul>
+<li><a href="demos-binvis-binvis.xtl.html">binvis.xtl</a></li>
+</ul>
+<h3>demos/ca-lab/</h3>
+<ul>
+<li><a href="demos-ca-lab-ca-lab.xtl.html">ca-lab.xtl</a></li>
+</ul>
+<h3>demos/eigencube/</h3>
+<ul>
+<li><a href="demos-eigencube-eigencube.xtl.html">eigencube.xtl</a></li>
+</ul>
+<h3>demos/fourier-epicycles/</h3>
+<ul>
+<li><a href="demos-fourier-epicycles-fourier-epicycles.xtl.html">fourier-epicycles.xtl</a></li>
+</ul>
+<h3>demos/image-pipeline/</h3>
+<ul>
+<li><a href="demos-image-pipeline-image-pipeline.xtl.html">image-pipeline.xtl</a></li>
+</ul>
+<h3>demos/julia/</h3>
+<ul>
+<li><a href="demos-julia-julia.xtl.html">julia.xtl</a></li>
+</ul>
+<h3>demos/langtons-ant/</h3>
+<ul>
+<li><a href="demos-langtons-ant-langtons-ant.xtl.html">langtons-ant.xtl</a></li>
+</ul>
+<h3>demos/lfsr/</h3>
+<ul>
+<li><a href="demos-lfsr-lfsr.xtl.html">lfsr.xtl</a></li>
+</ul>
+<h3>demos/life-microscope/</h3>
+<ul>
+<li><a href="demos-life-microscope-life-microscope.xtl.html">life-microscope.xtl</a></li>
+</ul>
+<h3>demos/mandelbrot/</h3>
+<ul>
+<li><a href="demos-mandelbrot-mandelbrot.xtl.html">mandelbrot.xtl</a></li>
+</ul>
+<h3>demos/nbody/</h3>
+<ul>
+<li><a href="demos-nbody-nbody.xtl.html">nbody.xtl</a></li>
+</ul>
+<h3>demos/reaction-diffusion/</h3>
+<ul>
+<li><a href="demos-reaction-diffusion-reaction-diffusion.xtl.html">reaction-diffusion.xtl</a></li>
+</ul>
+<h3>demos/sandpile/</h3>
+<ul>
+<li><a href="demos-sandpile-sandpile.xtl.html">sandpile.xtl</a></li>
+</ul>
+<h3>demos/stencil-macros/</h3>
+<ul>
+<li><a href="demos-stencil-macros-stencil-macros.xtl.html">stencil-macros.xtl</a></li>
+<li><a href="demos-stencil-macros-Stencil.xtlm.html">Stencil.xtlm</a></li>
+</ul>
+<h3>demos/typed-data/</h3>
+<ul>
+<li><a href="demos-typed-data-typed-data.xtl.html">typed-data.xtl</a></li>
+</ul>
+<h3>demos/wave-tank/</h3>
+<ul>
+<li><a href="demos-wave-tank-wave-tank.xtl.html">wave-tank.xtl</a></li>
+</ul>
+<h3>demos/xetal-pipes/</h3>
+<ul>
+<li><a href="demos-xetal-pipes-xetal-pipes.xtl.html">xetal-pipes.xtl</a></li>
+</ul>
+<h3>demos/xetal-pipes/stages/</h3>
+<ul>
+<li><a href="demos-xetal-pipes-stages-Pipes.xtl.html">Pipes.xtl</a></li>
+</ul>
+<h3>demos/xor-patterns/</h3>
+<ul>
+<li><a href="demos-xor-patterns-xor-patterns.xtl.html">xor-patterns.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#taps">taps</a></li>
+<li class="item"><a href="#seed">seed</a></li>
+<li class="item"><a href="#steps">steps</a></li>
+<li class="item"><a href="#w">w</a></li>
+<li class="item"><a href="#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a></li>
+<li class="item"><a href="#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a></li>
+<li class="item"><a href="#u.b_its"><span class="c-userfunc">ᵘb̲its</span></a></li>
+<li class="item"><a href="#u.c_ycles"><span class="c-userfunc">ᵘc̲ycles</span></a></li>
+<li class="item"><a href="#u.s_izes"><span class="c-userfunc">ᵘs̲izes</span></a></li>
+<li class="item"><a href="#crcTable">crcTable</a></li>
+<li class="item"><a href="#u.c_rc"><span class="c-userfunc">ᵘc̲rc</span></a></li>
+<li class="item"><a href="#u.h_ex"><span class="c-userfunc">ᵘh̲ex</span></a></li>
+<li class="item"><a href="#h">h</a></li>
+<li class="item"><a href="#widths">widths</a></li>
+<li class="item"><a href="#wtaps">wtaps</a></li>
+<li class="item"><a href="#periods">periods</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">program</span>demos/lfsr/lfsr.xtl</h1>
+<div class="doc">
+<p>Shift registers. A linear feedback shift register is a handful of
+bits stepped by one rule: shift right one place, and when the bit
+that fell out was a 1, flip the tap bits (b_itXor). With the right
+taps a 16-bit register visits every one of its 65,535 nonzero
+states before repeating, the pseudorandom bit stream of old sound
+chips, spread spectrum radios and GPS. The same step with 32 taps
+is CRC-32, the checksum of zip files and Ethernet frames.
+Run it with &quot;xetal run demos/lfsr/lfsr.xtl&quot;; it prints a 4-bit
+register's states, the periods of registers of widths 3 to 8, the
+16-bit register's cycles and CRC-32 of a text. The live page lets
+you pick the width, the taps and the seed:
+https://softwarewrighter.github.io/X_eTaL-demos/lfsr/</p>
+</div>
+<p class="meta"><a href="demos-lfsr-lfsr.xtl.src.html">source</a></p>
+<div class="item" id="taps">
+<h3><a href="#taps">taps</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L15">line 15</a></div>
+<pre class="code">taps ← <span class="c-number">12</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-lfsr-lfsr.xtl.html#h">h</a></div>
+</div>
+<div class="item" id="seed">
+<h3><a href="#seed">seed</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L16">line 16</a></div>
+<pre class="code">seed ← <span class="c-number">1</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.html#h">h</a></div>
+</div>
+<div class="item" id="steps">
+<h3><a href="#steps">steps</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L17">line 17</a></div>
+<pre class="code">steps ← <span class="c-number">16</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.html#h">h</a></div>
+</div>
+<div class="item" id="w">
+<h3><a href="#w">w</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L18">line 18</a></div>
+<pre class="code">w ← <span class="c-number">4</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.src.html#L72">demos/lfsr/lfsr.xtl:72</a></div>
+</div>
+<div class="item" id="u.s_tep">
+<h3><a href="#u.s_tep"><span class="c-userfunc">ᵘs̲tep</span></a> <span class="type">: (Num a, Bits a) =&gt; a -&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L25">line 25</a></div>
+<div class="doc">
+<p>u:s_tep taps s: one step. The lowest bit is the output; every bit
+moves right one place, and when the output was 1 the tap bits flip
+(b_itXor with the taps). Item by item, like +, so s may be a vector
+of registers, every one stepped at once.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲tep</span> ← <span class="c-depth0">{</span> taps s → <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#s_hiftRight" class="c-builtin">s̲hiftRight</a> s<span class="c-depth1">)</span> <a href="builtins.html#b_itXor" class="c-builtin">b̲itXor</a> taps <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">1</span> <a href="builtins.html#b_itAnd" class="c-builtin">b̲itAnd</a> s <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-lfsr-lfsr.xtl.html#u.c_ycles"><span class="c-userfunc">ᵘc̲ycles</span></a>, <a href="demos-lfsr-lfsr.xtl.html#crcTable">crcTable</a>, <a href="demos-lfsr-lfsr.xtl.html#periods">periods</a></div>
+</div>
+<div class="item" id="u.r_un">
+<h3><a href="#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a> <span class="type">: Int -&gt; (Int, Int) -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L28">line 28</a></div>
+<div class="doc">
+<p>u:r_un taps (k, s): the register's first k states from s, s first:
+k steps of p_ower over a pair, the state and the history so far.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘr̲un</span> ← <span class="c-depth0">{</span> <a href="demos-lfsr-lfsr.xtl.html#taps">taps</a> <span class="c-depth1">(</span>k, s<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>_, <a href="demos-lfsr-lfsr.xtl.html#h">h</a><span class="c-depth1">)</span> ← k <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>s, <a href="demos-lfsr-lfsr.xtl.html#h">h</a><span class="c-depth2">)</span> → <span class="c-depth2">(</span><a href="demos-lfsr-lfsr.xtl.html#taps">taps</a> <a href="demos-lfsr-lfsr.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> s, <a href="demos-lfsr-lfsr.xtl.html#h">h</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> s<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>s, <a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> <span class="c-number">0</span><span class="c-depth1">)</span>
+  <a href="demos-lfsr-lfsr.xtl.html#h">h</a>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.html#h">h</a></div>
+</div>
+<div class="item" id="u.b_its">
+<h3><a href="#u.b_its"><span class="c-userfunc">ᵘb̲its</span></a> <span class="type">: (Num a, Bits a) =&gt; Int -&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L34">line 34</a></div>
+<div class="doc">
+<p>u:b_its k v: each item of v as its k lowest bits, the highest first,
+a row per item.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘb̲its</span> ← <span class="c-depth0">{</span> k v → <span class="c-number">1</span> <a href="builtins.html#b_itAnd" class="c-builtin">b̲itAnd</a> v <span class="c-quote">'</span><span class="c-depth1">{</span> a s → s <a href="builtins.html#s_hiftRight" class="c-builtin">s̲hiftRight</a> a <span class="c-depth1">}</span> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> k <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.src.html#L72">demos/lfsr/lfsr.xtl:72</a></div>
+</div>
+<div class="item" id="u.c_ycles">
+<h3><a href="#u.c_ycles"><span class="c-userfunc">ᵘc̲ycles</span></a> <span class="type">: Int -&gt; Int -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L40">line 40</a></div>
+<div class="doc">
+<p>u:c_ycles taps w: every state of a w-bit register at once, each
+replaced by the smallest state on its cycle. p jumps each state 1,
+then 2, 4, 8 ... steps ahead (s_elect of p by itself) and low keeps
+the smallest state met: after w rounds every state has looked 2 ^ w
+steps ahead, its whole cycle. Each cycle is the states sharing a low.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘc̲ycles</span> ← <span class="c-depth0">{</span> taps w →
+  all ← <a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> <span class="c-number">2</span> <a href="builtins.html#-5e" class="c-symbol">^</a> w
+  <span class="c-depth1">(</span>_, low<span class="c-depth1">)</span> ← w <span class="c-quote">'</span><span class="c-depth1">{</span> <span class="c-depth2">(</span>p, l<span class="c-depth2">)</span> → <span class="c-depth2">(</span><span class="c-depth3">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> p<span class="c-depth3">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> p, l <a href="builtins.html#m_in" class="c-builtin">m̲in</a> <span class="c-depth3">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> p<span class="c-depth3">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> l<span class="c-depth2">)</span> <span class="c-depth1">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth1">(</span>taps <a href="demos-lfsr-lfsr.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> all, all<span class="c-depth1">)</span>
+  low
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.src.html#L89">demos/lfsr/lfsr.xtl:89</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L90">demos/lfsr/lfsr.xtl:90</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L91">demos/lfsr/lfsr.xtl:91</a></div>
+</div>
+<div class="item" id="u.s_izes">
+<h3><a href="#u.s_izes"><span class="c-userfunc">ᵘs̲izes</span></a> <span class="type">: Ord a =&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L47">line 47</a></div>
+<div class="doc">
+<p>u:s_izes low: the length of every cycle, the longest first: the
+sorted lows, cut where they change.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘs̲izes</span> ← <span class="c-depth0">{</span> low →
+  s ← <a href="builtins.html#s_ort" class="c-builtin">s̲ort</a> low
+  starts ← <a href="builtins.html#w_here" class="c-builtin">w̲here</a> <span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> s<span class="c-depth1">)</span> <a href="builtins.html#-21-3d" class="c-symbol">≠</a> <span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> s
+  <a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="builtins.html#s_ort" class="c-builtin">s̲ort</a> <span class="c-number">-2</span> <span class="c-symbol">'</span><a href="builtins.html#-2d" class="c-symbol">−</a> <a href="builtins.html#n_wise" class="c-builtin">n̲wise</a> starts <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> s
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.src.html#L89">demos/lfsr/lfsr.xtl:89</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L90">demos/lfsr/lfsr.xtl:90</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L91">demos/lfsr/lfsr.xtl:91</a></div>
+</div>
+<div class="item" id="crcTable">
+<h3><a href="#crcTable">crcTable</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L56">line 56</a></div>
+<div class="doc">
+<p>crcTable: CRC-32's 256-entry table, every byte value stepped 8 times
+at once through the register with the taps 0xEDB88320 (3988292384).</p>
+</div>
+<pre class="code">crcTable ← <span class="c-number">8</span> <span class="c-quote">'</span><span class="c-depth0">{</span> c → <span class="c-number">3988292384</span> <a href="demos-lfsr-lfsr.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> c <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> <span class="c-number">256</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.html#u.c_rc"><span class="c-userfunc">ᵘc̲rc</span></a>, <a href="demos-lfsr-lfsr.xtl.src.html#L95">demos/lfsr/lfsr.xtl:95</a></div>
+</div>
+<div class="item" id="u.c_rc">
+<h3><a href="#u.c_rc"><span class="c-userfunc">ᵘc̲rc</span></a> <span class="type">: Char -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L62">line 62</a></div>
+<div class="doc">
+<p>u:c_rc text: CRC-32 of the text's bytes (its character codes, so
+Latin-1): start with 32 ones, and for each byte look up the table at
+the low byte of the register XOR the byte, XOR in the rest shifted
+down 8. r_/ folds from the right, so the bytes go in reversed, the
+starting value last.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘc̲rc</span> ← <span class="c-depth0">{</span> text → <span class="c-number">4294967295</span> <a href="builtins.html#b_itXor" class="c-builtin">b̲itXor</a> <span class="c-quote">'</span><span class="c-depth1">{</span> b c → <span class="c-depth2">(</span><span class="c-depth3">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">255</span> <a href="builtins.html#b_itAnd" class="c-builtin">b̲itAnd</a> c <a href="builtins.html#b_itXor" class="c-builtin">b̲itXor</a> b<span class="c-depth3">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-lfsr-lfsr.xtl.html#crcTable">crcTable</a><span class="c-depth2">)</span> <a href="builtins.html#b_itXor" class="c-builtin">b̲itXor</a> <span class="c-number">8</span> <a href="builtins.html#s_hiftRight" class="c-builtin">s̲hiftRight</a> c <span class="c-depth1">}</span> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-depth1">(</span><a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="builtins.html#-5b-5dU_CS" class="c-builtin">⎕U̲CS</a> text<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">4294967295</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.src.html#L96">demos/lfsr/lfsr.xtl:96</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L97">demos/lfsr/lfsr.xtl:97</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L98">demos/lfsr/lfsr.xtl:98</a></div>
+</div>
+<div class="item" id="u.h_ex">
+<h3><a href="#u.h_ex"><span class="c-userfunc">ᵘh̲ex</span></a> <span class="type">: Int -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L65">line 65</a></div>
+<div class="doc">
+<p>u:h_ex v: v as 8 hex digits (e_ncode in base 16), a row per item
+(o_\ turns e_ncode's column per item into rows).</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘh̲ex</span> ← <span class="c-depth0">{</span> v → <a href="builtins.html#o_-5c" class="c-builtin">o̲\</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth3">(</span><span class="c-number">8</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">16</span><span class="c-depth3">)</span> <a href="builtins.html#e_ncode" class="c-builtin">e̲ncode</a> v<span class="c-depth2">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <span class="c-string">&quot;0123456789ABCDEF&quot;</span><span class="c-depth1">)</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.src.html#L95">demos/lfsr/lfsr.xtl:95</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L97">demos/lfsr/lfsr.xtl:97</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L98">demos/lfsr/lfsr.xtl:98</a></div>
+</div>
+<div class="item" id="h">
+<h3><a href="#h">h</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L70">line 70</a></div>
+<pre class="code">h ← <a href="demos-lfsr-lfsr.xtl.html#taps">taps</a> <a href="demos-lfsr-lfsr.xtl.html#u.r_un" class="c-userfunc">ᵘr̲un</a> <span class="c-depth0">(</span><a href="demos-lfsr-lfsr.xtl.html#steps">steps</a>, <a href="demos-lfsr-lfsr.xtl.html#seed">seed</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.html#u.r_un"><span class="c-userfunc">ᵘr̲un</span></a>, <a href="demos-lfsr-lfsr.xtl.src.html#L71">demos/lfsr/lfsr.xtl:71</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L72">demos/lfsr/lfsr.xtl:72</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L75">demos/lfsr/lfsr.xtl:75</a></div>
+</div>
+<div class="item" id="widths">
+<h3><a href="#widths">widths</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L80">line 80</a></div>
+<pre class="code">widths ← <span class="c-number">3</span> <span class="c-number">4</span> <span class="c-number">5</span> <span class="c-number">6</span> <span class="c-number">7</span> <span class="c-number">8</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.src.html#L84">demos/lfsr/lfsr.xtl:84</a></div>
+</div>
+<div class="item" id="wtaps">
+<h3><a href="#wtaps">wtaps</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L81">line 81</a></div>
+<pre class="code">wtaps ← <span class="c-number">6</span> <span class="c-number">12</span> <span class="c-number">20</span> <span class="c-number">48</span> <span class="c-number">96</span> <span class="c-number">184</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.html#periods">periods</a></div>
+</div>
+<div class="item" id="periods">
+<h3><a href="#periods">periods</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-lfsr-lfsr.xtl.src.html#L82">line 82</a></div>
+<pre class="code"><span class="c-depth0">(</span>_, _, <a href="demos-lfsr-lfsr.xtl.html#periods">periods</a><span class="c-depth0">)</span> ← <span class="c-number">255</span> <span class="c-quote">'</span><span class="c-depth0">{</span> <span class="c-depth1">(</span>s, k, p<span class="c-depth1">)</span> → <span class="c-depth1">(</span><a href="demos-lfsr-lfsr.xtl.html#wtaps">wtaps</a> <a href="demos-lfsr-lfsr.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> s, k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>, p <a href="builtins.html#-2b" class="c-symbol">+</a> k <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth2">(</span>p <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span><span class="c-depth2">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="demos-lfsr-lfsr.xtl.html#wtaps">wtaps</a> <a href="demos-lfsr-lfsr.xtl.html#u.s_tep" class="c-userfunc">ᵘs̲tep</a> s<span class="c-depth1">)</span> <span class="c-depth0">}</span> <a href="builtins.html#p_ower" class="c-builtin">p̲ower</a> <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-lfsr-lfsr.xtl.html#wtaps">wtaps</a>, <span class="c-number">1</span>, <span class="c-number">0</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-lfsr-lfsr.xtl.html#wtaps">wtaps</a><span class="c-depth0">)</span></pre>
+<div class="uses">Used in: <a href="demos-lfsr-lfsr.xtl.html#periods">periods</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L83">demos/lfsr/lfsr.xtl:83</a>, <a href="demos-lfsr-lfsr.xtl.src.html#L84">demos/lfsr/lfsr.xtl:84</a></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shift Registers</title>
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-demos/lfsr/lfsr-web-57c2d56f56a241d9.js';
+
+const wasm = await init({ module_or_path: '/X_eTaL-demos/lfsr/lfsr-web-dc7029137460a3fd_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <link rel="icon" href="/X_eTaL-demos/lfsr/favicon-a7e9c2eccfa36f8d.ico" integrity="sha384-psp9J9hB8eK8eobi4th1YJDd8JrFRVFf4iDjuwNF8q5kIno0W8ZwGC5ZzrqyfYpY"/>
+  <link rel="stylesheet" href="/X_eTaL-demos/lfsr/microscope-b1af3913cedfcf76.css" integrity="sha384-e0tnGAQwZusBnV8b5CrYLphzusEmxUtfE+5WYEWO3Bb9HlJGUOOmdjxuRpRi9lWE"/>
+  <style>
+    canvas.pic.strip { height: 180px; }
+    .taps { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 8px 0; }
+    .taps button.bit { width: 28px; height: 28px; font-family: var(--mono, monospace); border-radius: 6px;
+      border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+    .taps button.bit.on { background: rgba(88, 44, 160, 0.85); color: #fff; }
+    .taps .gen { margin-left: 12px; }
+    .taps button.bit:disabled { cursor: default; opacity: 0.8; }
+    input.num { width: 90px; font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line);
+      background: var(--card); color: var(--fg); }
+    pre.stream { font-family: var(--mono, monospace); white-space: pre-wrap; margin: 6px 0; }
+    .formula { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+    .formula input { flex: 1; font-family: var(--mono, monospace); font-size: 1rem; padding: 4px 8px; }
+    table.bits { border-collapse: collapse; margin: 8px 0; font-family: var(--mono, monospace); }
+    table.bits td, table.bits th { padding: 2px 6px; text-align: center; }
+    table.bits th { text-align: right; color: var(--muted); font-weight: normal; }
+    table.bits td.tap { box-shadow: inset 0 -2px 0 rgba(88, 44, 160, 0.7); }
+    table.bits td.one { background: rgba(177, 151, 252, 0.35); }
+  </style>
+<link rel="modulepreload" href="/X_eTaL-demos/lfsr/lfsr-web-57c2d56f56a241d9.js" crossorigin="anonymous" integrity="sha384-UeBP3lDenpQ6tGw9AZO8V9kMfrdEag6bVyICtr49Ufi/f3FPLPrUzuM+TQyPq9Qu"><link rel="preload" href="/X_eTaL-demos/lfsr/lfsr-web-dc7029137460a3fd_bg.wasm" crossorigin="anonymous" integrity="sha384-oX5tUPDjVRFdyTzVgTvkrEtc7ZWW8uxAN3Z8xg9B0dfSnoBy8gjaaqkJI+anBcgA" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>

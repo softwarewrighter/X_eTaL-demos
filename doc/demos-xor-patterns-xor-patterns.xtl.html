@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/xor-patterns/xor-patterns.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>/Users/mike/github/softwarewrighter/X_eTaL-demos/work/libraries/libs/Eigencube/src/</h3>
+<ul>
+<li><a href="Users-mike-github-softwarewrighter-X_eTaL-demos-work-libraries-libs-Eigencube-src-Eigencube.xtl.html">Eigencube.xtl</a></li>
+</ul>
+<h3>demos/advent-2026/</h3>
+<ul>
+<li><a href="demos-advent-2026-advent-2026.xtl.html">advent-2026.xtl</a></li>
+</ul>
+<h3>demos/binvis/</h3>
+<ul>
+<li><a href="demos-binvis-binvis.xtl.html">binvis.xtl</a></li>
+</ul>
+<h3>demos/ca-lab/</h3>
+<ul>
+<li><a href="demos-ca-lab-ca-lab.xtl.html">ca-lab.xtl</a></li>
+</ul>
+<h3>demos/eigencube/</h3>
+<ul>
+<li><a href="demos-eigencube-eigencube.xtl.html">eigencube.xtl</a></li>
+</ul>
+<h3>demos/fourier-epicycles/</h3>
+<ul>
+<li><a href="demos-fourier-epicycles-fourier-epicycles.xtl.html">fourier-epicycles.xtl</a></li>
+</ul>
+<h3>demos/image-pipeline/</h3>
+<ul>
+<li><a href="demos-image-pipeline-image-pipeline.xtl.html">image-pipeline.xtl</a></li>
+</ul>
+<h3>demos/julia/</h3>
+<ul>
+<li><a href="demos-julia-julia.xtl.html">julia.xtl</a></li>
+</ul>
+<h3>demos/langtons-ant/</h3>
+<ul>
+<li><a href="demos-langtons-ant-langtons-ant.xtl.html">langtons-ant.xtl</a></li>
+</ul>
+<h3>demos/lfsr/</h3>
+<ul>
+<li><a href="demos-lfsr-lfsr.xtl.html">lfsr.xtl</a></li>
+</ul>
+<h3>demos/life-microscope/</h3>
+<ul>
+<li><a href="demos-life-microscope-life-microscope.xtl.html">life-microscope.xtl</a></li>
+</ul>
+<h3>demos/mandelbrot/</h3>
+<ul>
+<li><a href="demos-mandelbrot-mandelbrot.xtl.html">mandelbrot.xtl</a></li>
+</ul>
+<h3>demos/nbody/</h3>
+<ul>
+<li><a href="demos-nbody-nbody.xtl.html">nbody.xtl</a></li>
+</ul>
+<h3>demos/reaction-diffusion/</h3>
+<ul>
+<li><a href="demos-reaction-diffusion-reaction-diffusion.xtl.html">reaction-diffusion.xtl</a></li>
+</ul>
+<h3>demos/sandpile/</h3>
+<ul>
+<li><a href="demos-sandpile-sandpile.xtl.html">sandpile.xtl</a></li>
+</ul>
+<h3>demos/stencil-macros/</h3>
+<ul>
+<li><a href="demos-stencil-macros-stencil-macros.xtl.html">stencil-macros.xtl</a></li>
+<li><a href="demos-stencil-macros-Stencil.xtlm.html">Stencil.xtlm</a></li>
+</ul>
+<h3>demos/typed-data/</h3>
+<ul>
+<li><a href="demos-typed-data-typed-data.xtl.html">typed-data.xtl</a></li>
+</ul>
+<h3>demos/wave-tank/</h3>
+<ul>
+<li><a href="demos-wave-tank-wave-tank.xtl.html">wave-tank.xtl</a></li>
+</ul>
+<h3>demos/xetal-pipes/</h3>
+<ul>
+<li><a href="demos-xetal-pipes-xetal-pipes.xtl.html">xetal-pipes.xtl</a></li>
+</ul>
+<h3>demos/xetal-pipes/stages/</h3>
+<ul>
+<li><a href="demos-xetal-pipes-stages-Pipes.xtl.html">Pipes.xtl</a></li>
+</ul>
+<h3>demos/xor-patterns/</h3>
+<ul>
+<li><a href="demos-xor-patterns-xor-patterns.xtl.html">xor-patterns.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#n">n</a></li>
+<li class="item"><a href="#t">t</a></li>
+<li class="item"><a href="#y">y</a></li>
+<li class="item"><a href="#x">x</a></li>
+<li class="item"><a href="#u.b_its"><span class="c-userfunc">ᵘb̲its</span></a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">program</span>demos/xor-patterns/xor-patterns.xtl</h1>
+<div class="doc">
+<p>XOR patterns. A picture is one bitwise expression over two index
+matrices, y (each pixel's row) and x (its column): x b_itXor y is
+the XOR texture, 0 = y b_itAnd x is the Sierpinski triangle (exactly
+where Pascal's triangle is odd), t &gt; x b_itXor y is the PDP-1's
+munching squares as t grows. No loop over pixels: b_itAnd, b_itOr,
+b_itXor and s_hiftRight work item by item, like +.
+Run it with &quot;xetal run demos/xor-patterns/xor-patterns.xtl&quot;; it
+prints the patterns on a 16 by 16 grid. The live page draws them on
+up to 256 by 256 and takes any expression in x, y and t:
+https://softwarewrighter.github.io/X_eTaL-demos/xor-patterns/</p>
+</div>
+<p class="meta"><a href="demos-xor-patterns-xor-patterns.xtl.src.html">source</a></p>
+<div class="item" id="n">
+<h3><a href="#n">n</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L13">line 13</a></div>
+<pre class="code">n ← <span class="c-number">16</span></pre>
+<div class="uses">Used in: <a href="demos-xor-patterns-xor-patterns.xtl.html#y">y</a>, <a href="demos-xor-patterns-xor-patterns.xtl.html#x">x</a></div>
+</div>
+<div class="item" id="t">
+<h3><a href="#t">t</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L14">line 14</a></div>
+<pre class="code">t ← <span class="c-number">6</span></pre>
+<div class="uses">Used in: <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L36">demos/xor-patterns/xor-patterns.xtl:36</a></div>
+</div>
+<div class="item" id="y">
+<h3><a href="#y">y</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L19">line 19</a></div>
+<div class="doc">
+<p>y: each pixel's row number, 0 to n - 1, as an n by n matrix (every
+row paired with every column by t_able, keeping the left).</p>
+</div>
+<pre class="code">y ← <span class="c-depth0">(</span><a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> <a href="demos-xor-patterns-xor-patterns.xtl.html#n">n</a><span class="c-depth0">)</span> <span class="c-builtin">'</span><a href="builtins.html#l_eft" class="c-builtin">l̲eft</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> <a href="demos-xor-patterns-xor-patterns.xtl.html#n">n</a></pre>
+<div class="uses">Used in: <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L30">demos/xor-patterns/xor-patterns.xtl:30</a>, <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L33">demos/xor-patterns/xor-patterns.xtl:33</a>, <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L36">demos/xor-patterns/xor-patterns.xtl:36</a>, <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L39">demos/xor-patterns/xor-patterns.xtl:39</a>, <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L49">demos/xor-patterns/xor-patterns.xtl:49</a></div>
+</div>
+<div class="item" id="x">
+<h3><a href="#x">x</a> <span class="type">: Int</span></h3>
+<div class="meta">value &middot; <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L21">line 21</a></div>
+<div class="doc">
+<p>x: each pixel's column number, the same way, keeping the right.</p>
+</div>
+<pre class="code">x ← <span class="c-depth0">(</span><a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> <a href="demos-xor-patterns-xor-patterns.xtl.html#n">n</a><span class="c-depth0">)</span> <span class="c-builtin">'</span><a href="builtins.html#r_ight" class="c-builtin">r̲ight</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> <a href="demos-xor-patterns-xor-patterns.xtl.html#n">n</a></pre>
+<div class="uses">Used in: <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L30">demos/xor-patterns/xor-patterns.xtl:30</a>, <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L33">demos/xor-patterns/xor-patterns.xtl:33</a>, <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L36">demos/xor-patterns/xor-patterns.xtl:36</a>, <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L39">demos/xor-patterns/xor-patterns.xtl:39</a>, <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L49">demos/xor-patterns/xor-patterns.xtl:49</a></div>
+</div>
+<div class="item" id="u.b_its">
+<h3><a href="#u.b_its"><span class="c-userfunc">ᵘb̲its</span></a> <span class="type">: (Num a, Bits a) =&gt; Int -&gt; a -&gt; a</span></h3>
+<div class="meta">function &middot; <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L25">line 25</a></div>
+<div class="doc">
+<p>u:b_its k v: each item of v as its k lowest bits, the highest first,
+a row per item: every item shifted right by every count from k - 1
+down to 0 (t_able), each time keeping the lowest bit.</p>
+</div>
+<pre class="code"><span class="c-userfunc">ᵘb̲its</span> ← <span class="c-depth0">{</span> k v → <span class="c-number">1</span> <a href="builtins.html#b_itAnd" class="c-builtin">b̲itAnd</a> v <span class="c-quote">'</span><span class="c-depth1">{</span> a s → s <a href="builtins.html#s_hiftRight" class="c-builtin">s̲hiftRight</a> a <span class="c-depth1">}</span> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> k <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="demos-xor-patterns-xor-patterns.xtl.src.html#L44">demos/xor-patterns/xor-patterns.xtl:44</a></div>
+</div>
+</main>
+</body>
+</html>

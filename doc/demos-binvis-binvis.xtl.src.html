@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos/binvis/binvis.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>/Users/mike/github/softwarewrighter/X_eTaL-demos/work/libraries/libs/Eigencube/src/</h3>
+<ul>
+<li><a href="Users-mike-github-softwarewrighter-X_eTaL-demos-work-libraries-libs-Eigencube-src-Eigencube.xtl.html">Eigencube.xtl</a></li>
+</ul>
+<h3>demos/advent-2026/</h3>
+<ul>
+<li><a href="demos-advent-2026-advent-2026.xtl.html">advent-2026.xtl</a></li>
+</ul>
+<h3>demos/binvis/</h3>
+<ul>
+<li><a href="demos-binvis-binvis.xtl.html">binvis.xtl</a></li>
+</ul>
+<h3>demos/ca-lab/</h3>
+<ul>
+<li><a href="demos-ca-lab-ca-lab.xtl.html">ca-lab.xtl</a></li>
+</ul>
+<h3>demos/eigencube/</h3>
+<ul>
+<li><a href="demos-eigencube-eigencube.xtl.html">eigencube.xtl</a></li>
+</ul>
+<h3>demos/fourier-epicycles/</h3>
+<ul>
+<li><a href="demos-fourier-epicycles-fourier-epicycles.xtl.html">fourier-epicycles.xtl</a></li>
+</ul>
+<h3>demos/image-pipeline/</h3>
+<ul>
+<li><a href="demos-image-pipeline-image-pipeline.xtl.html">image-pipeline.xtl</a></li>
+</ul>
+<h3>demos/julia/</h3>
+<ul>
+<li><a href="demos-julia-julia.xtl.html">julia.xtl</a></li>
+</ul>
+<h3>demos/langtons-ant/</h3>
+<ul>
+<li><a href="demos-langtons-ant-langtons-ant.xtl.html">langtons-ant.xtl</a></li>
+</ul>
+<h3>demos/lfsr/</h3>
+<ul>
+<li><a href="demos-lfsr-lfsr.xtl.html">lfsr.xtl</a></li>
+</ul>
+<h3>demos/life-microscope/</h3>
+<ul>
+<li><a href="demos-life-microscope-life-microscope.xtl.html">life-microscope.xtl</a></li>
+</ul>
+<h3>demos/mandelbrot/</h3>
+<ul>
+<li><a href="demos-mandelbrot-mandelbrot.xtl.html">mandelbrot.xtl</a></li>
+</ul>
+<h3>demos/nbody/</h3>
+<ul>
+<li><a href="demos-nbody-nbody.xtl.html">nbody.xtl</a></li>
+</ul>
+<h3>demos/reaction-diffusion/</h3>
+<ul>
+<li><a href="demos-reaction-diffusion-reaction-diffusion.xtl.html">reaction-diffusion.xtl</a></li>
+</ul>
+<h3>demos/sandpile/</h3>
+<ul>
+<li><a href="demos-sandpile-sandpile.xtl.html">sandpile.xtl</a></li>
+</ul>
+<h3>demos/stencil-macros/</h3>
+<ul>
+<li><a href="demos-stencil-macros-stencil-macros.xtl.html">stencil-macros.xtl</a></li>
+<li><a href="demos-stencil-macros-Stencil.xtlm.html">Stencil.xtlm</a></li>
+</ul>
+<h3>demos/typed-data/</h3>
+<ul>
+<li><a href="demos-typed-data-typed-data.xtl.html">typed-data.xtl</a></li>
+</ul>
+<h3>demos/wave-tank/</h3>
+<ul>
+<li><a href="demos-wave-tank-wave-tank.xtl.html">wave-tank.xtl</a></li>
+</ul>
+<h3>demos/xetal-pipes/</h3>
+<ul>
+<li><a href="demos-xetal-pipes-xetal-pipes.xtl.html">xetal-pipes.xtl</a></li>
+</ul>
+<h3>demos/xetal-pipes/stages/</h3>
+<ul>
+<li><a href="demos-xetal-pipes-stages-Pipes.xtl.html">Pipes.xtl</a></li>
+</ul>
+<h3>demos/xor-patterns/</h3>
+<ul>
+<li><a href="demos-xor-patterns-xor-patterns.xtl.html">xor-patterns.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#L16">path</a></li>
+<li class="item"><a href="#L17">out</a></li>
+<li class="item"><a href="#L21">b</a></li>
+<li class="item"><a href="#L23">v</a></li>
+<li class="item"><a href="#L25">n</a></li>
+<li class="item"><a href="#L26">cols</a></li>
+<li class="item"><a href="#L27">rows</a></li>
+<li class="item"><a href="#L31">c</a></li>
+<li class="item"><a href="#L35"><span class="c-userfunc">ᵘs̲tarts</span></a></li>
+<li class="item"><a href="#L38"><span class="c-userfunc">ᵘc̲ounts</span></a></li>
+<li class="item"><a href="#L42">s</a></li>
+<li class="item"><a href="#L43">h</a></li>
+<li class="item"><a href="#L47"><span class="c-userfunc">ᵘe̲ntropy</span></a></li>
+<li class="item"><a href="#L53">e</a></li>
+<li class="item"><a href="#L57"><span class="c-userfunc">ᵘb̲its</span></a></li>
+<li class="item"><a href="#L61">m</a></li>
+<li class="item"><a href="#L63">palette</a></li>
+<li class="item"><a href="#L66"><span class="c-userfunc">ᵘl̲e32</span></a></li>
+<li class="item"><a href="#L70">pixels</a></li>
+<li class="item"><a href="#L76">size</a></li>
+<li class="item"><a href="#L77">fields</a></li>
+<li class="item"><a href="#L78">header</a></li>
+<li class="item"><a href="#L79">written</a></li>
+<li class="item"><a href="#L93">k</a></li>
+<li class="item"><a href="#L107">x</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">source</span><a href="demos-binvis-binvis.xtl.html">demos/binvis/binvis.xtl</a></h1>
+<div class="source"><span class="line" id="L1"><a class="ln" href="#L1">1</a><span class="c-comment">⍝</span><span class="c-comment">!/usr/bin/env xetal</span></span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a><span class="c-doc">⍝│</span><span class="c-doc"> Bytes as a picture. A file is a list of bytes, numbers from 0 to</span></span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a><span class="c-doc">⍝│</span><span class="c-doc"> 255; []B_GET reads them as a Byte vector, nothing decoded. Each byte</span></span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a><span class="c-doc">⍝│</span><span class="c-doc"> falls in one of four classes (zero, control or whitespace, printable</span></span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a><span class="c-doc">⍝│</span><span class="c-doc"> ASCII, high bit set), told apart by comparing Bytes and shifting out</span></span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a><span class="c-doc">⍝│</span><span class="c-doc"> the high bit; drawn one pixel a byte, 64 to a row, the classes show</span></span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a><span class="c-doc">⍝│</span><span class="c-doc"> a file's structure at a glance. A 256-bin histogram (a 16 by 16</span></span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a><span class="c-doc">⍝│</span><span class="c-doc"> table of high and low nibbles) and the entropy of each 64-byte window</span></span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a><span class="c-doc">⍝│</span><span class="c-doc"> say what the regions hold, and []B_PUT writes the byte map as a real</span></span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a><span class="c-doc">⍝│</span><span class="c-doc"> BMP image, its header built from Ints by shifts and masks.</span></span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a><span class="c-doc">⍝│</span><span class="c-doc"> Run it with &quot;xetal run demos/binvis/binvis.xtl&quot; from demos/binvis</span></span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a><span class="c-doc">⍝│</span><span class="c-doc"> (it reads sample.bin there and writes binvis.bmp beside it). The</span></span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a><span class="c-doc">⍝│</span><span class="c-doc"> live page draws any file you pick:</span></span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a><span class="c-doc">⍝│</span><span class="c-doc"> https://softwarewrighter.github.io/X_eTaL-demos/binvis/</span></span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a></span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>path ← <span class="c-string">&quot;sample.bin&quot;</span></span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>out ← <span class="c-string">&quot;binvis.bmp&quot;</span></span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a></span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a><span class="c-comment">⍝</span><span class="c-comment"> -- the bytes: read, classed, counted ---------------------------------</span></span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a><span class="c-doc">⍝│</span><span class="c-doc"> b: the file's bytes, a Byte vector (prints as 0x.. hex).</span></span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a>b ← <a href="builtins.html#-5b-5dB_GET" class="c-builtin">⎕B̲GET</a> <a href="demos-binvis-binvis.xtl.html#path">path</a></span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a><span class="c-doc">⍝│</span><span class="c-doc"> v: the same bytes as Ints, 0 to 255, for arithmetic and counting.</span></span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>v ← <a href="builtins.html#i_nt" class="c-builtin">i̲nt</a> <a href="demos-binvis-binvis.xtl.html#b">b</a></span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a><span class="c-doc">⍝│</span><span class="c-doc"> n: how many bytes; cols: bytes drawn per row; rows: the rows needed.</span></span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a>n ← <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-binvis-binvis.xtl.html#b">b</a></span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>cols ← <span class="c-number">64</span></span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>rows ← <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#n">n</a> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-binvis-binvis.xtl.html#cols">cols</a> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <a href="demos-binvis-binvis.xtl.html#cols">cols</a></span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a><span class="c-doc">⍝│</span><span class="c-doc"> c: each byte's class: 1 zero, 2 control or whitespace (1 to 31 and</span></span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a><span class="c-doc">⍝│</span><span class="c-doc"> 127), 3 printable ASCII (32 to 126), 4 high (128 to 255, the bit</span></span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a><span class="c-doc">⍝│</span><span class="c-doc"> that 7 s_hiftRight leaves). Byte compares with Byte, never with Int.</span></span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>c ← <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#b">b</a> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <a href="builtins.html#b_yte" class="c-builtin">b̲yte</a> <span class="c-number">0</span><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-binvis-binvis.xtl.html#b">b</a> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <a href="builtins.html#b_yte" class="c-builtin">b̲yte</a> <span class="c-number">31</span><span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-binvis-binvis.xtl.html#b">b</a> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <a href="builtins.html#b_yte" class="c-builtin">b̲yte</a> <span class="c-number">127</span><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">2</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#i_nt" class="c-builtin">i̲nt</a> <span class="c-number">7</span> <a href="builtins.html#s_hiftRight" class="c-builtin">s̲hiftRight</a> <a href="demos-binvis-binvis.xtl.html#b">b</a></span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a><span class="c-doc">⍝│</span><span class="c-doc"> u:s_tarts s: where each run of equal items of the sorted vector s</span></span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a><span class="c-doc">⍝│</span><span class="c-doc"> starts, from 1: the first item, and each one that differs from the</span></span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a><span class="c-doc">⍝│</span><span class="c-doc"> item before it (2 '!= n_wise compares every neighbor pair).</span></span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a><span class="c-userfunc">ᵘs̲tarts</span> ← <span class="c-depth0">{</span> s → <a href="builtins.html#w_here" class="c-builtin">w̲here</a> <span class="c-number">1</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">2</span> <span class="c-symbol">'</span><a href="builtins.html#-21-3d" class="c-symbol">≠</a> <a href="builtins.html#n_wise" class="c-builtin">n̲wise</a> s <span class="c-depth0">}</span></span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a><span class="c-doc">⍝│</span><span class="c-doc"> u:c_ounts s: how long each of those runs is, the gaps between the</span></span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a><span class="c-doc">⍝│</span><span class="c-doc"> starts and one past the end (-2 '- n_wise: each next minus this).</span></span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a><span class="c-userfunc">ᵘc̲ounts</span> ← <span class="c-depth0">{</span> s → <span class="c-number">-2</span> <span class="c-symbol">'</span><a href="builtins.html#-2d" class="c-symbol">−</a> <a href="builtins.html#n_wise" class="c-builtin">n̲wise</a> <span class="c-depth1">(</span><a href="demos-binvis-binvis.xtl.html#u.s_tarts" class="c-userfunc">ᵘs̲tarts</a> s<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> s <span class="c-depth0">}</span></span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a><span class="c-doc">⍝│</span><span class="c-doc"> h: the histogram, how many bytes have each value 0 to 255: the bytes</span></span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a><span class="c-doc">⍝│</span><span class="c-doc"> sorted, each run's length put at its value's place (a_mend) among</span></span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a><span class="c-doc">⍝│</span><span class="c-doc"> 256 zeros.</span></span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>s ← <a href="builtins.html#s_ort" class="c-builtin">s̲ort</a> <a href="demos-binvis-binvis.xtl.html#v">v</a></span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a>h ← <span class="c-depth0">(</span><span class="c-number">256</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0</span><span class="c-depth0">)</span> <a href="builtins.html#a_mend" class="c-builtin">a̲mend</a> <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth1">(</span><a href="demos-binvis-binvis.xtl.html#u.s_tarts" class="c-userfunc">ᵘs̲tarts</a> <a href="demos-binvis-binvis.xtl.html#s">s</a><span class="c-depth1">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-binvis-binvis.xtl.html#s">s</a>, <a href="demos-binvis-binvis.xtl.html#u.c_ounts" class="c-userfunc">ᵘc̲ounts</a> <a href="demos-binvis-binvis.xtl.html#s">s</a><span class="c-depth0">)</span></span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a><span class="c-doc">⍝│</span><span class="c-doc"> u:e_ntropy w: the Shannon entropy of the bytes w, in bits a byte:</span></span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a><span class="c-doc">⍝│</span><span class="c-doc"> the run lengths of w sorted, over its count, are the probabilities</span></span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a><span class="c-doc">⍝│</span><span class="c-doc"> p of the values in it, and the entropy is the sum of p log2 1/p.</span></span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a><span class="c-userfunc">ᵘe̲ntropy</span> ← <span class="c-depth0">{</span> w →</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a>  p ← <span class="c-depth1">(</span><a href="demos-binvis-binvis.xtl.html#u.c_ounts" class="c-userfunc">ᵘc̲ounts</a> <a href="builtins.html#s_ort" class="c-builtin">s̲ort</a> w<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> w</span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a>  <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> p <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-depth1">(</span><a href="builtins.html#l_og" class="c-builtin">l̲og</a> <span class="c-number">1</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> p<span class="c-depth1">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#l_og" class="c-builtin">l̲og</a> <span class="c-number">2</span></span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a><span class="c-depth0">}</span></span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a><span class="c-doc">⍝│</span><span class="c-doc"> e: the entropy of each full 64-byte window (one per row of the</span></span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a><span class="c-doc">⍝│</span><span class="c-doc"> picture), from 0 (one value) to 6 (64 different values).</span></span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a>e ← <span class="c-number">1</span> <span class="c-userfunc">'</span><a href="demos-binvis-binvis.xtl.html#u.e_ntropy" class="c-userfunc">ᵘe̲ntropy</a> <a href="builtins.html#r_ank" class="c-builtin">r̲ank</a> <span class="c-depth0">(</span><span class="c-depth1">(</span><a href="demos-binvis-binvis.xtl.html#n">n</a> <a href="builtins.html#d_iv" class="c-builtin">d̲iv</a> <a href="demos-binvis-binvis.xtl.html#cols">cols</a><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-binvis-binvis.xtl.html#cols">cols</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="demos-binvis-binvis.xtl.html#v">v</a></span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a><span class="c-doc">⍝│</span><span class="c-doc"> u:b_its k x: each item of the Byte vector x as its k lowest bits, the</span></span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a><span class="c-doc">⍝│</span><span class="c-doc"> highest first, a row per item: x shifted right by k - 1 down to 0</span></span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a><span class="c-doc">⍝│</span><span class="c-doc"> places (t_able), each time keeping the lowest bit.</span></span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a><span class="c-userfunc">ᵘb̲its</span> ← <span class="c-depth0">{</span> k x → <a href="builtins.html#i_nt" class="c-builtin">i̲nt</a> <span class="c-depth1">(</span><a href="builtins.html#b_yte" class="c-builtin">b̲yte</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#b_itAnd" class="c-builtin">b̲itAnd</a> x <span class="c-quote">'</span><span class="c-depth1">{</span> a s → s <a href="builtins.html#s_hiftRight" class="c-builtin">s̲hiftRight</a> a <span class="c-depth1">}</span> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="builtins.html#o_ffsets" class="c-builtin">o̲ffsets</a> k <span class="c-depth0">}</span></span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a></span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a><span class="c-comment">⍝</span><span class="c-comment"> -- the image: the classes as colors, written as a BMP file -----------</span></span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a><span class="c-doc">⍝│</span><span class="c-doc"> m: the class map, rows by cols, 0 past the end of the file.</span></span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a>m ← <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#rows">rows</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-binvis-binvis.xtl.html#cols">cols</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#rows">rows</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-binvis-binvis.xtl.html#cols">cols</a><span class="c-depth0">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="demos-binvis-binvis.xtl.html#c">c</a></span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a><span class="c-doc">⍝│</span><span class="c-doc"> palette: a color (red, green, blue) for past the end and each class.</span></span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a>palette ← <span class="c-depth0">(</span><span class="c-number">5</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">3</span><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">48</span> <span class="c-number">48</span> <span class="c-number">56</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">64</span> <span class="c-number">200</span> <span class="c-number">96</span> <span class="c-number">80</span> <span class="c-number">140</span> <span class="c-number">255</span> <span class="c-number">240</span> <span class="c-number">70</span> <span class="c-number">60</span></span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a><span class="c-doc">⍝│</span><span class="c-doc"> u:l_e32 x: each Int of x as four bytes, lowest first (little-endian):</span></span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a><span class="c-doc">⍝│</span><span class="c-doc"> shifted right by 0, 8, 16 and 24 places, each masked to its low 8 bits.</span></span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a><span class="c-userfunc">ᵘl̲e32</span> ← <span class="c-depth0">{</span> x → <a href="builtins.html#b_yte" class="c-builtin">b̲yte</a> <span class="c-number">255</span> <a href="builtins.html#b_itAnd" class="c-builtin">b̲itAnd</a> x <span class="c-quote">'</span><span class="c-depth1">{</span> a s → s <a href="builtins.html#s_hiftRight" class="c-builtin">s̲hiftRight</a> a <span class="c-depth1">}</span> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <span class="c-number">0</span> <span class="c-number">8</span> <span class="c-number">16</span> <span class="c-number">24</span> <span class="c-depth0">}</span></span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a><span class="c-doc">⍝│</span><span class="c-doc"> pixels: the BMP's pixel bytes, rows bottom first (r_ev), each pixel</span></span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a><span class="c-doc">⍝│</span><span class="c-doc"> blue, green, red (1 'r_ev r_ank); rows of cols * 3 bytes need no</span></span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a><span class="c-doc">⍝│</span><span class="c-doc"> padding when cols is a multiple of 4.</span></span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a>pixels ← <a href="builtins.html#b_yte" class="c-builtin">b̲yte</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <span class="c-number">1</span> <span class="c-builtin">'</span><a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="builtins.html#r_ank" class="c-builtin">r̲ank</a> <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> <a href="demos-binvis-binvis.xtl.html#m">m</a><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-binvis-binvis.xtl.html#palette">palette</a></span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a><span class="c-doc">⍝│</span><span class="c-doc"> header: &quot;BM&quot;, then 13 little-endian 32-bit fields: file size, 0,</span></span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a><span class="c-doc">⍝│</span><span class="c-doc"> where the pixels start (54), the info size (40), width, height, the</span></span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a><span class="c-doc">⍝│</span><span class="c-doc"> two 16-bit fields planes 1 and 24 bits a pixel packed into one by</span></span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a><span class="c-doc">⍝│</span><span class="c-doc"> s_hiftLeft, no compression, the pixel bytes, 2835 pixels a meter</span></span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a><span class="c-doc">⍝│</span><span class="c-doc"> twice (72 dpi), and no palette.</span></span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a>size ← <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="demos-binvis-binvis.xtl.html#pixels">pixels</a></span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a>fields ← <span class="c-depth0">(</span><span class="c-number">54</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-binvis-binvis.xtl.html#size">size</a><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">0</span> <span class="c-number">54</span> <span class="c-number">40</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-binvis-binvis.xtl.html#cols">cols</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-binvis-binvis.xtl.html#rows">rows</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#b_itOr" class="c-builtin">b̲itOr</a> <span class="c-number">16</span> <a href="builtins.html#s_hiftLeft" class="c-builtin">s̲hiftLeft</a> <span class="c-number">24</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">0</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-binvis-binvis.xtl.html#size">size</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">2835</span> <span class="c-number">2835</span> <span class="c-number">0</span> <span class="c-number">0</span></span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a>header ← <span class="c-depth0">(</span><a href="builtins.html#b_yte" class="c-builtin">b̲yte</a> <a href="builtins.html#-5b-5dU_CS" class="c-builtin">⎕U̲CS</a> <span class="c-string">&quot;BM&quot;</span><span class="c-depth0">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="demos-binvis-binvis.xtl.html#u.l_e32" class="c-userfunc">ᵘl̲e32</a> <a href="demos-binvis-binvis.xtl.html#fields">fields</a></span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a>written ← <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#header">header</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-binvis-binvis.xtl.html#pixels">pixels</a><span class="c-depth0">)</span> <a href="builtins.html#-5b-5dB_PUT" class="c-builtin">⎕B̲PUT</a> <a href="demos-binvis-binvis.xtl.html#out">out</a></span>
+<span class="line" id="L80"><a class="ln" href="#L80">80</a><span class="c-comment">⍝</span><span class="c-comment"> -- end of the core ---------------------------------------------------</span></span>
+<span class="line" id="L81"><a class="ln" href="#L81">81</a></span>
+<span class="line" id="L82"><a class="ln" href="#L82">82</a><span class="c-comment">⍝</span><span class="c-comment"> The file's size, and how many bytes of each class: zero, control or</span></span>
+<span class="line" id="L83"><a class="ln" href="#L83">83</a><span class="c-comment">⍝</span><span class="c-comment"> whitespace, printable, high.</span></span>
+<span class="line" id="L84"><a class="ln" href="#L84">84</a><a href="demos-binvis-binvis.xtl.html#n">n</a></span>
+<span class="line" id="L85"><a class="ln" href="#L85">85</a><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <a href="demos-binvis-binvis.xtl.html#c">c</a> <span class="c-symbol">'</span><a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_able" class="c-builtin">t̲able</a> <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span> <span class="c-number">4</span></span>
+<span class="line" id="L86"><a class="ln" href="#L86">86</a></span>
+<span class="line" id="L87"><a class="ln" href="#L87">87</a><span class="c-comment">⍝</span><span class="c-comment"> The byte map, 64 bytes a row: a printable byte as itself, a zero as</span></span>
+<span class="line" id="L88"><a class="ln" href="#L88">88</a><span class="c-comment">⍝</span><span class="c-comment"> '.', a control or whitespace byte as '_', a high byte as '#'.</span></span>
+<span class="line" id="L89"><a class="ln" href="#L89">89</a><span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#rows">rows</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="demos-binvis-binvis.xtl.html#cols">cols</a><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#rows">rows</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-binvis-binvis.xtl.html#cols">cols</a><span class="c-depth0">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="builtins.html#-5b-5dU_CHAR" class="c-builtin">⎕U̲CHAR</a> <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#v">v</a> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-binvis-binvis.xtl.html#c">c</a> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">3</span><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><span class="c-number">46</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-binvis-binvis.xtl.html#c">c</a> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><span class="c-number">95</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-binvis-binvis.xtl.html#c">c</a> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">2</span><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">35</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-binvis-binvis.xtl.html#c">c</a> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">4</span></span>
+<span class="line" id="L90"><a class="ln" href="#L90">90</a></span>
+<span class="line" id="L91"><a class="ln" href="#L91">91</a><span class="c-comment">⍝</span><span class="c-comment"> The histogram as a 16 by 16 table, high nibble down, low nibble</span></span>
+<span class="line" id="L92"><a class="ln" href="#L92">92</a><span class="c-comment">⍝</span><span class="c-comment"> across: ' ' none, then '.' to '@' for 1, 2 to 3, 4 to 7, ... bytes.</span></span>
+<span class="line" id="L93"><a class="ln" href="#L93">93</a>k ← <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#h">h</a> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0</span><span class="c-depth0">)</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#h">h</a> <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0</span><span class="c-depth0">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <span class="c-number">8</span> <a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <span class="c-depth0">(</span><a href="builtins.html#l_og" class="c-builtin">l̲og</a> <span class="c-number">1</span> <a href="builtins.html#m_ax" class="c-builtin">m̲ax</a> <a href="demos-binvis-binvis.xtl.html#h">h</a><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <a href="builtins.html#l_og" class="c-builtin">l̲og</a> <span class="c-number">2</span></span>
+<span class="line" id="L94"><a class="ln" href="#L94">94</a><span class="c-string">&quot;0123456789abcdef&quot;</span></span>
+<span class="line" id="L95"><a class="ln" href="#L95">95</a><span class="c-depth0">(</span><span class="c-number">16</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">16</span><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <a href="demos-binvis-binvis.xtl.html#k">k</a><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <span class="c-string">&quot; .:-=+*#%@&quot;</span></span>
+<span class="line" id="L96"><a class="ln" href="#L96">96</a></span>
+<span class="line" id="L97"><a class="ln" href="#L97">97</a><span class="c-comment">⍝</span><span class="c-comment"> The most common byte values, and how many times each appears.</span></span>
+<span class="line" id="L98"><a class="ln" href="#L98">98</a><span class="c-number">4</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth0">(</span><a href="builtins.html#g_rade" class="c-builtin">g̲rade</a> <a href="builtins.html#n_eg" class="c-builtin">n̲eg</a> <a href="demos-binvis-binvis.xtl.html#h">h</a><span class="c-depth0">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span></span>
+<span class="line" id="L99"><a class="ln" href="#L99">99</a><span class="c-number">4</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth0">(</span><a href="builtins.html#g_rade" class="c-builtin">g̲rade</a> <a href="builtins.html#n_eg" class="c-builtin">n̲eg</a> <a href="demos-binvis-binvis.xtl.html#h">h</a><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-binvis-binvis.xtl.html#h">h</a></span>
+<span class="line" id="L100"><a class="ln" href="#L100">100</a></span>
+<span class="line" id="L101"><a class="ln" href="#L101">101</a><span class="c-comment">⍝</span><span class="c-comment"> The entropy of each 64-byte row, in bits a byte (at most 6), to a</span></span>
+<span class="line" id="L102"><a class="ln" href="#L102">102</a><span class="c-comment">⍝</span><span class="c-comment"> tenth.</span></span>
+<span class="line" id="L103"><a class="ln" href="#L103">103</a><span class="c-depth0">(</span><a href="builtins.html#r_ound" class="c-builtin">r̲ound</a> <span class="c-number">10</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="demos-binvis-binvis.xtl.html#e">e</a><span class="c-depth0">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">10</span></span>
+<span class="line" id="L104"><a class="ln" href="#L104">104</a></span>
+<span class="line" id="L105"><a class="ln" href="#L105">105</a><span class="c-comment">⍝</span><span class="c-comment"> Two bytes, at offsets 64 ('B', 0x42) and 3784 (0xc8, in the run of</span></span>
+<span class="line" id="L106"><a class="ln" href="#L106">106</a><span class="c-comment">⍝</span><span class="c-comment"> every value): each one's high and low nibbles, then its 8 bits.</span></span>
+<span class="line" id="L107"><a class="ln" href="#L107">107</a>x ← <span class="c-depth0">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">64</span> <span class="c-number">3784</span><span class="c-depth0">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="demos-binvis-binvis.xtl.html#b">b</a></span>
+<span class="line" id="L108"><a class="ln" href="#L108">108</a><a href="demos-binvis-binvis.xtl.html#x">x</a></span>
+<span class="line" id="L109"><a class="ln" href="#L109">109</a><a href="builtins.html#i_nt" class="c-builtin">i̲nt</a> <span class="c-number">4</span> <a href="builtins.html#s_hiftRight" class="c-builtin">s̲hiftRight</a> <a href="demos-binvis-binvis.xtl.html#x">x</a></span>
+<span class="line" id="L110"><a class="ln" href="#L110">110</a><a href="builtins.html#i_nt" class="c-builtin">i̲nt</a> <span class="c-depth0">(</span><a href="builtins.html#b_yte" class="c-builtin">b̲yte</a> <span class="c-number">15</span><span class="c-depth0">)</span> <a href="builtins.html#b_itAnd" class="c-builtin">b̲itAnd</a> <a href="demos-binvis-binvis.xtl.html#x">x</a></span>
+<span class="line" id="L111"><a class="ln" href="#L111">111</a><span class="c-number">8</span> <a href="demos-binvis-binvis.xtl.html#u.b_its" class="c-userfunc">ᵘb̲its</a> <a href="demos-binvis-binvis.xtl.html#x">x</a></span>
+<span class="line" id="L112"><a class="ln" href="#L112">112</a></span>
+<span class="line" id="L113"><a class="ln" href="#L113">113</a><span class="c-comment">⍝</span><span class="c-comment"> The image written: its size in bytes, as []B_SIZE reads it back, its</span></span>
+<span class="line" id="L114"><a class="ln" href="#L114">114</a><span class="c-comment">⍝</span><span class="c-comment"> first two bytes (&quot;BM&quot;) and its width and height (bytes 18 to 25),</span></span>
+<span class="line" id="L115"><a class="ln" href="#L115">115</a><span class="c-comment">⍝</span><span class="c-comment"> each four little-endian bytes put back together by shifts.</span></span>
+<span class="line" id="L116"><a class="ln" href="#L116">116</a><a href="demos-binvis-binvis.xtl.html#written">written</a></span>
+<span class="line" id="L117"><a class="ln" href="#L117">117</a><a href="builtins.html#-5b-5dB_SIZE" class="c-builtin">⎕B̲SIZE</a> <a href="demos-binvis-binvis.xtl.html#out">out</a></span>
+<span class="line" id="L118"><a class="ln" href="#L118">118</a><a href="builtins.html#-5b-5dU_CHAR" class="c-builtin">⎕U̲CHAR</a> <a href="builtins.html#i_nt" class="c-builtin">i̲nt</a> <a href="builtins.html#-5b-5dB_GETR" class="c-builtin">⎕B̲GETR</a> <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#out">out</a>, <span class="c-number">0</span>, <span class="c-number">2</span><span class="c-depth0">)</span></span>
+<span class="line" id="L119"><a class="ln" href="#L119">119</a><span class="c-builtin">'</span><a href="builtins.html#b_itOr" class="c-builtin">b̲itOr</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/₂</a> <span class="c-depth0">(</span><span class="c-depth1">(</span><span class="c-number">2</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">4</span><span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0</span> <span class="c-number">8</span> <span class="c-number">16</span> <span class="c-number">24</span><span class="c-depth0">)</span> <a href="builtins.html#s_hiftLeft" class="c-builtin">s̲hiftLeft</a> <span class="c-depth0">(</span><span class="c-number">2</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">4</span><span class="c-depth0">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <a href="builtins.html#i_nt" class="c-builtin">i̲nt</a> <a href="builtins.html#-5b-5dB_GETR" class="c-builtin">⎕B̲GETR</a> <span class="c-depth0">(</span><a href="demos-binvis-binvis.xtl.html#out">out</a>, <span class="c-number">18</span>, <span class="c-number">8</span><span class="c-depth0">)</span></span>
+</div>
+</main>
+</body>
+</html>

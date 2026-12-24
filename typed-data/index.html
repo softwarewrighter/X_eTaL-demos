@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Typed Data</title>
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-demos/typed-data/typed-data-web-f0ff692f358e1a83.js';
+
+const wasm = await init({ module_or_path: '/X_eTaL-demos/typed-data/typed-data-web-1ecfb8dbf0d88b1f_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <link rel="icon" href="/X_eTaL-demos/typed-data/favicon-a7e9c2eccfa36f8d.ico" integrity="sha384-psp9J9hB8eK8eobi4th1YJDd8JrFRVFf4iDjuwNF8q5kIno0W8ZwGC5ZzrqyfYpY"/>
+  <link rel="stylesheet" href="/X_eTaL-demos/typed-data/microscope-b1af3913cedfcf76.css" integrity="sha384-e0tnGAQwZusBnV8b5CrYLphzusEmxUtfE+5WYEWO3Bb9HlJGUOOmdjxuRpRi9lWE"/>
+  <style>
+    textarea.data { width: 100%; box-sizing: border-box; margin-top: 8px; font-family: var(--mono, monospace); font-size: .85rem;
+      background: var(--off); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; white-space: pre; }
+    table.data { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .85rem; width: 100%; }
+    table.data th, table.data td { padding: 2px 6px; text-align: right; border-bottom: 1px solid var(--line); }
+    table.data th { vertical-align: bottom; }
+    table.data td.text, table.data th:nth-child(-n+2) { text-align: left; }
+    table.data .ty { font-weight: normal; color: var(--muted); font-size: .75rem; }
+    pre.chart { margin: 0; padding: 10px 12px; background: var(--off); border-radius: 8px; overflow: auto; font-size: .85rem; }
+    pre.refused { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: #fff3bf; color: #5c3c00; white-space: pre-wrap; font-size: .8rem; }
+    svg.kepler-plot { width: 100%; height: auto; background: var(--off); border-radius: 8px; }
+    svg.kepler-plot .grid { stroke: var(--line); stroke-width: 1; }
+    svg.kepler-plot .tick, svg.kepler-plot .axis { fill: var(--muted); font-size: 11px; }
+    svg.kepler-plot .kepler { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    svg.kepler-plot .body text { fill: var(--fg); font-size: 11px; }
+    svg.kepler-plot .body circle { fill: #e8590c; stroke: #e8590c; stroke-width: 1.5; }
+    svg.kepler-plot .body.giant circle { fill: #1c7ed6; stroke: #1c7ed6; }
+    svg.kepler-plot .body.dwarf circle { fill: none; stroke: #868e96; }
+  </style>
+<link rel="modulepreload" href="/X_eTaL-demos/typed-data/typed-data-web-f0ff692f358e1a83.js" crossorigin="anonymous" integrity="sha384-4RXE0/bmQWELtbdWxY7wEq/1TnPrB1rV2MSTn2Z4IzkoAqOI9MvGH5q7c0HWHjyt"><link rel="preload" href="/X_eTaL-demos/typed-data/typed-data-web-1ecfb8dbf0d88b1f_bg.wasm" crossorigin="anonymous" integrity="sha384-I6v1SfcKINAuoyW3cGN5yzLL8W2tn0M0hmgv5S9dgmiW2Jf/tlrlUAq6X5gUxHx6" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
