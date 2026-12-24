@@ -1,0 +1,12 @@
+# One demo's description: read by scripts/demos.py for the tests, the
+# README's demo list and the live catalog (pages/index.html).
+slug = "binvis"
+title = "Bytes as a picture"
+summary = "A file's bytes, read by []B_GET as a Byte vector and drawn one pixel a byte by class (zero, control, printable, high bit), with a 16 by 16 nibble histogram and an entropy strip; X_eTaL writes the picture as a real BMP with []B_PUT. Pick a file of your own and click a byte to read its bits."
+wiki = "https://en.wikipedia.org/wiki/Entropy_(information_theory)"
+idea = "A file is one vector of Bytes: classing, counting and drawing it are a few expressions over all the bytes at once, and the image file is the same, its header Ints cut into bytes by shifts and masks."
+line = "c := 1 + (b > b_yte 0) + ((b > b_yte 31) * b < b_yte 127) + 2 * i_nt 7 s_hiftRight b"
+concepts = ["bytes", "file input and output", "bitwise operations", "histograms by sorting", "entropy"]
+status = "live"
+order = 43
+needs = []

@@ -1,0 +1,22 @@
+[package]
+name = "binvis-web"
+description = "Bytes as a picture in the browser: a file's bytes read by []B_GET, classed, counted and written as a BMP by X_eTaL"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+microscope = { path = "../../../shared/microscope" }
+# Not reachable through xetal-play (docs/xetal-asks.md, "a page's own
+# files of bytes"): writing the picked file's bytes into the store a
+# run reads ([]B_GET), and reading back the image it wrote ([]B_PUT).
+xetal-store = { path = "../../../work/xetal/components/base/crates/xetal-store" }
+xetal-play = { path = "../../../work/xetal/components/web/crates/xetal-play" }
+yew = { version = "0.21", features = ["csr"] }
+web-sys = { version = "0.3", features = ["HtmlInputElement", "HtmlSelectElement", "File", "FileList", "Blob"] }
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+
+[workspace]
