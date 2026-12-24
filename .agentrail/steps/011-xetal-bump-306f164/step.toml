@@ -1,6 +1,6 @@
 number = 11
 slug = "xetal-bump-306f164"
-status = "pending"
+status = "in-progress"
 description = "User request 2026-12-24: move the X_eTaL pin to the latest main (306f1648, 20..."
 role = "production"
 context_files = []

@@ -427,6 +427,21 @@ dependencies and re-tested, then X_eTaL takes its open asks.
 | - | --------- | -------- |
 | 9 | xetal-bump-latest | X_eTaL pinned at cb58b3de (from bcdd353, 246 commits) and X_eTaL-libraries at 891cc1b (from 1973e9b): every demo's goldens, web tests and browser check pass with no change to a demo's X_eTaL (neither breaking change since bcdd353, locals in functions and the underline on a name's first letter, touched them). Ask D19 (`[]ARGS`) verified: xetal-pipes' stages read their arguments and the end of input themselves (`p:a_rgs`, a trapped `[]R_EAD`), so `bin/xetal-stage` no longer copies the stage, writes an end line or uses `mktemp -t`. Portable on Linux too: `test.sh` re-aligns GNU `wc`'s columns, `selftest-demos.sh` uses `sed -i.bak`; the browser checks run with `CHROME` set to a Linux Chromium. Complex numbers and sorting boxed strings marked declined (the user's policy) |
 | 10 | trace-landed | X_eTaL pinned at c8ed0ab5 (through 84af7923, the merge of its PR 231): ask D8, the per-operation trace, landed and checked by `shared/microscope/tests/trace.rs`; the test found that a parenthesized argument lost its opening parenthesis, fixed in X_eTaL PR 232 before the pin. Every demo's goldens, web tests and browser check pass |
+| 11 | xetal-bump-306f164 | X_eTaL pinned at 306f1648 (main of 2026-12-22, from c8ed0ab5: `[]X_READ` and `[]X_SHOW` read and show .xtln data in memory, `r_ank` over no cells keeps their axes, the live demo's notebook shows each statement's bindings); X_eTaL-libraries already at its latest (4deb6ca). Every demo's goldens, web tests and browser check pass with no change. `just bench-check` flags `transpose` (+31% to +74%), slower already at c8ed0ab5 and bcdd353 on this machine, not at 1998414: an open speed ask (docs/xetal-asks.md, Transpose speed); the pin is kept, the pages' own programs within 15% |
+
+## Saga 12 -- bits and bytes (2026-12-24)
+
+The user (2026-12-24): new demos for what X_eTaL gained since the last
+one (advent-2026, at bcdd353): bitwise operations (B34), the Byte type
+and files of bytes (T12), and typed data in .xtln files (`[]X_GET`,
+`[]X_READ`). Steps 12 to 15 continue the saga record's numbering.
+
+| # | Step slug | Delivers |
+| - | --------- | -------- |
+| 12 | xor-patterns | pictures from one bitwise line each, over an outer product of index vectors: Sierpinski (`x AND y = 0`), munching squares (`(x XOR y) < t`), an XOR texture |
+| 13 | binvis | a file's bytes as a picture (classes, nibbles, a histogram, local entropy); the command line writes a real image file with `[]B_PUT` |
+| 14 | lfsr | a linear feedback shift register's bits over time and its period; a CRC-32 table as an array and a checksum checked |
+| 15 | typed-data | a dataset in an .xtln file read with its types checked, through a `t_hen` pipeline to a chart |
 
 ## Saga 4 -- deferred (blocked on asks): MOVED to X_eTaL-ML
 

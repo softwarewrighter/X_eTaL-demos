@@ -6,9 +6,9 @@ demos, which moved there; they stay here as the record until X_eTaL-ML
 carries them. This repo does not change X_eTaL: each ask is filed
 here (and taken to `../X_eTaL`), the demo uses the workaround noted
 below or waits, and the workaround is removed when the ask lands in the
-pinned release (`XETAL_COMMIT`, now X_eTaL c8ed0ab5, main of
-2026-12-18; the open asks were re-checked against it and against
-X_eTaL's ledger, `docs/asks.toml` there, on 2026-12-17). X_eTaL keeps its own
+pinned release (`XETAL_COMMIT`, now X_eTaL 306f1648, main of
+2026-12-22; the open asks were re-checked against it and against
+X_eTaL's ledger, `docs/asks.toml` there, on 2026-12-24). X_eTaL keeps its own
 ledger of these asks (its `docs/asks.md`, D1 to D21).
 
 Each entry: status (open, filed, landed, dropped), kind (feature, bug
@@ -18,6 +18,7 @@ demos work with that are not asks.
 
 | Status | Kind | Ask | Demos | Workaround |
 | ------ | ---- | --- | ----- | ---------- |
+| open (2026-12-24) | speed (regression) | Transpose `o_\\` slower since the October baseline, measured on the machine the baseline was recorded on (macOS, reference loop 28.8 to 30.6 ms at each pin): `just bench-check`'s `transpose` (`o_\\ x`, 512 x 512 Float, 32 times) is -6% at 1998414, +26% at bcdd353, +53% to +62% at c8ed0ab5 and +31% to +74% at 306f1648; `rotate` (`1 o_-_2 x`) -19%, +18%, +11% to +14%, +11% to +19%. The rise between bcdd353 and c8ed0ab5 spans b9b39ee8 (arrays with one owner changed in place, D236) and 88334578 (a built-in reads a stored array without copying it). See Details, Transpose speed | none of the pages' own programs (all within 15%, langtons-ant 42% faster); image-pipeline uses `o_\\` once on a small kernel | none needed; the pin is kept (the previous pin was as slow) |
 | dropped (not reproduced, 2026-12-17: on one quiet Linux machine, the same reference-loop time, X_eTaL 1998414 against cb58b3de: rotate 448 and 456 ms, reduce 271 and 187, transpose 185 and 162, scan 415 and 462, elementwise 221 and 257; 1998414 itself reads 51% to 84% slower than docs/bench.json there, so that baseline holds for the machine it was recorded on) | speed (regression?) | `just bench-check` at the bcdd353 pin, against docs/bench.json (recorded at 1998414): `1 o_-_2 x` on a 512 x 512 Float matrix (16 times) is about 1.6x slower (+62%, +73% in two runs), `'+ r_/_2 x` about 1.3x (+32%, +38%), `'+ s_\_2` and elementwise +15% to +20%; the pages' own programs are within 15% (langtons-ant 42% faster). Measured with a load average near 8 on 4 cores (other builds running), so the smaller ratios may be noise; the bench's built-in programs now bind `y!` (bound-once rule) where they rebound `y` | the showcase built-ins (tools/bench) | none needed; docs/bench.json not rewritten (recorded on the author's machine, where `just bench-check` is meant to run) |
 | landed (Saga 30: 16b710d, 8456e45) | speed (regression) | `t_able` and `i_nner` were 2.7x and 1.5x slower at abb8274 than at 06d39fa (and `i_nner` 20% slower again at 081fb3f); at 1c1617e they are faster than ever: against the 081fb3f baseline `t_able` -82%, `i_nner` -86%, nbody -52%, image-pipeline -55% | nbody, image-pipeline, langtons-ant (and X_eTaL-ML's) | none needed now |
 | landed (abb8274) | bug | Reading a long strand of Int literals took quadratic time (8000 Ints: 2.1 s; now 0.00 s) | ca-lab, langtons-ant (boards passed in each frame), moe-router (X_eTaL-ML) | removed in ca-lab and langtons-ant: boards go in as Int literals (moe-router (X_eTaL-ML)'s word numbers are X_eTaL-ML's) |
@@ -408,6 +409,26 @@ Repro: save the lines above as a program, run it with `xetal run`
 built at each commit. Ask: bring `t_able` and `i_nner` back to (or
 past) their 06d39fa speed; a benchmark of both in the speed saga would
 keep them there.
+
+### Transpose speed (1998414 to 306f1648)
+
+Open, 2026-12-24. `just bench-check` on macOS, best of 7, against
+docs/bench.json (recorded at 1c1617e on the same machine):
+
+| Pin | transpose | rotate |
+| --- | --------- | ------ |
+| 1998414 (2026-10-08) | -6% | -19% |
+| bcdd353 (2026-11-29) | +26% | +18% |
+| c8ed0ab5 (2026-12-17) | +53%, +62% | +11%, +14% |
+| 306f1648 (2026-12-22) | +31% to +74% (four runs) | +11% to +19% |
+
+Repro: `x := (512 c_at 512) r_eshape 0.5 0.25 0.125`, then `o_\ x`
+32 times through `xetal-play` (tools/bench's `transpose` case). The
+step between bcdd353 and c8ed0ab5 contains b9b39ee8 (D236, in-place
+update of arrays with one owner) and 88334578 (DS4, a built-in reads a
+stored array without copying it), the likeliest places to look. Ask:
+bring `o_\` back to its 1998414 speed and keep a transpose case in
+X_eTaL's own benchmarks. No demo page is slower by more than 15%.
 
 ### Long Int strands are slow to read
 
