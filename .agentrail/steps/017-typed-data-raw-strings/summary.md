@@ -1,0 +1,1 @@
+typed-data page writes its .xtln text as an X_eTaL raw string (r#"..."#, hashes as needed) instead of an escaped literal; .xtln raw-string support verified (xetal data, []X_GET, []X_READ nested). Tests updated; gate and browser check ok; published with step 16.
