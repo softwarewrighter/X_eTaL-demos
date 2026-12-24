@@ -1,0 +1,12 @@
+# One demo's description: read by scripts/demos.py for the tests, the
+# README's demo list and the live catalog (pages/index.html).
+slug = "lfsr"
+title = "Shift registers"
+summary = "A linear feedback shift register stepped by one bitwise line: its bits over time, its output stream, and every state's cycle found at once, showing that maximal taps visit all 2^w - 1 nonzero states; the same step with 32 taps builds CRC-32's table and checksums your text."
+wiki = "https://en.wikipedia.org/wiki/Linear-feedback_shift_register"
+idea = "The step works item by item, so one line steps a whole vector of registers: all 256 CRC-32 table entries at once, or every state of a 16-bit register at once to find all its cycles by pointer doubling."
+line = "u:s_tep := { taps s -> (1 s_hiftRight s) b_itXor taps * 1 b_itAnd s }"
+concepts = ["bitwise operations", "shifts", "power (iteration)", "tuples", "pointer doubling", "reduce"]
+status = "live"
+order = 44
+needs = []

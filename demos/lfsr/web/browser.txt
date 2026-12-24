@@ -1,0 +1,4 @@
+# Text the page shows only after X_eTaL has run (scripts/browser-check.sh).
+period 255 = 2^8 - 1
+CRC-32 = CBF43926 (3421780262)
+Step 0: state 1 (0x01)
