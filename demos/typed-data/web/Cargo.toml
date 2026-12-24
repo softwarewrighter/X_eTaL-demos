@@ -1,0 +1,15 @@
+[package]
+name = "typed-data-web"
+description = "Typed data in the browser: a table in X_eTaL's notation for data, read with the program's types and run through a pipeline by X_eTaL"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+microscope = { path = "../../../shared/microscope" }
+yew = { version = "0.21", features = ["csr"] }
+web-sys = { version = "0.3", features = ["HtmlTextAreaElement", "HtmlSelectElement"] }
+console_error_panic_hook = "0.1"
+
+[workspace]
