@@ -1,0 +1,49 @@
+#!/usr/bin/env xetal
+## XOR patterns. A picture is one bitwise expression over two index
+## matrices, y (each pixel's row) and x (its column): x b_itXor y is
+## the XOR texture, 0 = y b_itAnd x is the Sierpinski triangle (exactly
+## where Pascal's triangle is odd), t > x b_itXor y is the PDP-1's
+## munching squares as t grows. No loop over pixels: b_itAnd, b_itOr,
+## b_itXor and s_hiftRight work item by item, like +.
+## Run it with "xetal run demos/xor-patterns/xor-patterns.xtl"; it
+## prints the patterns on a 16 by 16 grid. The live page draws them on
+## up to 256 by 256 and takes any expression in x, y and t:
+## https://softwarewrighter.github.io/X_eTaL-demos/xor-patterns/
+
+n := 16
+t := 6
+
+# -- the grid: every row paired with every column -----------------------
+## y: each pixel's row number, 0 to n - 1, as an n by n matrix (every
+## row paired with every column by t_able, keeping the left).
+y := (o_ffsets n) 'l_eft t_able o_ffsets n
+## x: each pixel's column number, the same way, keeping the right.
+x := (o_ffsets n) 'r_ight t_able o_ffsets n
+## u:b_its k v: each item of v as its k lowest bits, the highest first,
+## a row per item: every item shifted right by every count from k - 1
+## down to 0 (t_able), each time keeping the lowest bit.
+u:b_its := { k v -> 1 b_itAnd v '{ a s -> s s_hiftRight a } t_able r_ev o_ffsets k }
+# -- end of the core ---------------------------------------------------
+
+# The XOR texture: x b_itXor y, each pixel the bits set in one of its
+# row and column but not both.
+x b_itXor y
+
+# The Sierpinski triangle: the pixels whose row and column share no bit.
+(1 + 0 = y b_itAnd x) s_elect ".#"
+
+# Munching squares: the pixels with x b_itXor y below t (here t = 6).
+(1 + t > x b_itXor y) s_elect ".#"
+
+# One bit of the XOR: bit 2, in 4 by 4 squares.
+(1 + 1 b_itAnd 2 s_hiftRight x b_itXor y) s_elect ".#"
+
+# Why the Sierpinski triangle: row 5 and column 10 share no bit (0101,
+# 1010), and so the binomial 15 choose 5 = 3003 is odd (Lucas's
+# theorem: x + y choose x is odd exactly when x b_itAnd y is 0).
+4 u:b_its 5 10
+0 = 5 b_itAnd 10
+
+# XOR is addition without the carries: x + y is x b_itXor y plus twice
+# the carried bits, x b_itAnd y, at every one of the 256 pixels.
+'+ r_/ r_avel ((x + y) - 2 * x b_itAnd y) = x b_itXor y

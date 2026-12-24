@@ -1,0 +1,12 @@
+# One demo's description: read by scripts/demos.py for the tests, the
+# README's demo list and the live catalog (pages/index.html).
+slug = "xor-patterns"
+title = "XOR patterns"
+summary = "A picture as one bitwise expression over every pixel's row and column numbers: the XOR texture, the Sierpinski triangle (where Pascal's triangle is odd) and the PDP-1's munching squares, each one line; type your own and click a pixel to read its bits."
+wiki = "https://en.wikipedia.org/wiki/Munching_square"
+idea = "With y and x as two matrices of row and column numbers, a bitwise operation on them is the whole picture at once, no loop over pixels."
+line = "(1 + 0 = y b_itAnd x) s_elect \".#\""
+concepts = ["bitwise operations", "outer product", "shifts", "scalar extension"]
+status = "live"
+order = 42
+needs = []

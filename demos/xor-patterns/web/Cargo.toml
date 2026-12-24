@@ -1,0 +1,16 @@
+[package]
+name = "xor-patterns-web"
+description = "XOR patterns in the browser: one bitwise expression over a grid of row and column numbers, run by X_eTaL"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+microscope = { path = "../../../shared/microscope" }
+yew = { version = "0.21", features = ["csr"] }
+gloo-timers = "0.3"
+web-sys = { version = "0.3", features = ["HtmlInputElement", "HtmlSelectElement", "KeyboardEvent"] }
+console_error_panic_hook = "0.1"
+
+[workspace]

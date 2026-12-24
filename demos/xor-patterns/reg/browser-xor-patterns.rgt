@@ -1,0 +1,3 @@
+command = "scripts/browser-check.sh xor-patterns"
+exit_code = 0
+desc = "xor-patterns: the built page run in headless Chrome shows X_eTaL's results"
