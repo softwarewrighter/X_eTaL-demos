@@ -1,0 +1,4 @@
+page: loaded
+errors: none
+found: Byte at offset 64 (0x0040): 0x42
+found: binvis.bmp, 12342 bytes
