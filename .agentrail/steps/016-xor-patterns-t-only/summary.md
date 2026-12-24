@@ -1,0 +1,1 @@
+xor-patterns: Play and the t slider enabled only when the expression uses t as a word (uses_t), Play stops otherwise; tests; just gate ok. Published with the next step.

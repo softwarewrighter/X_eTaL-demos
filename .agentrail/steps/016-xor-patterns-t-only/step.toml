@@ -1,8 +1,9 @@
 number = 16
 slug = "xor-patterns-t-only"
-status = "in-progress"
+status = "completed"
 description = "User report 2026-12-24: on the xor-patterns page, Play (t counts up) and the ..."
 role = "production"
 context_files = []
 created_at = "2026-12-24T14:42:51"
-commits = []
+completed_at = "2026-12-24T14:48:54"
+commits = ["013f224c29c3e90439b5a0cf4eed0141d4834230"]
