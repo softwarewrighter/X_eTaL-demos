@@ -1,0 +1,1 @@
+Retook the four new demos' screenshots with just screenshots now that ImageMagick is installed: 82-108 KB each (were 236-328 KB). Published.
