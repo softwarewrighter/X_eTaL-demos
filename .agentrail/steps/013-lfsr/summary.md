@@ -1,0 +1,1 @@
+lfsr demo live (built by a worktree agent, merged): Galois LFSR stepped item by item, every cycle of all 2^w states by pointer doubling, CRC-32 table and checksum checked against CBF43926; page with width/taps/seed, bit table, CRC input. Browser golden, screenshot, README row, 3 asks filed. just gate ok.
