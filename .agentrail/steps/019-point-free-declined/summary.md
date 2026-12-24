@@ -1,0 +1,1 @@
+Point-free typing ask marked declined (X_eTaL D23, T6/T5) in docs/xetal-asks.md; typed-data README says the named argument is the language rule, not a workaround. Gate ok; no pin move.
