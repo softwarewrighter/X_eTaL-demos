@@ -1,0 +1,119 @@
+#!/usr/bin/env xetal
+## Bytes as a picture. A file is a list of bytes, numbers from 0 to
+## 255; []B_GET reads them as a Byte vector, nothing decoded. Each byte
+## falls in one of four classes (zero, control or whitespace, printable
+## ASCII, high bit set), told apart by comparing Bytes and shifting out
+## the high bit; drawn one pixel a byte, 64 to a row, the classes show
+## a file's structure at a glance. A 256-bin histogram (a 16 by 16
+## table of high and low nibbles) and the entropy of each 64-byte window
+## say what the regions hold, and []B_PUT writes the byte map as a real
+## BMP image, its header built from Ints by shifts and masks.
+## Run it with "xetal run demos/binvis/binvis.xtl" from demos/binvis
+## (it reads sample.bin there and writes binvis.bmp beside it). The
+## live page draws any file you pick:
+## https://softwarewrighter.github.io/X_eTaL-demos/binvis/
+
+path := "sample.bin"
+out := "binvis.bmp"
+
+# -- the bytes: read, classed, counted ---------------------------------
+## b: the file's bytes, a Byte vector (prints as 0x.. hex).
+b := []B_GET path
+## v: the same bytes as Ints, 0 to 255, for arithmetic and counting.
+v := i_nt b
+## n: how many bytes; cols: bytes drawn per row; rows: the rows needed.
+n := t_ally b
+cols := 64
+rows := (n + cols - 1) d_iv cols
+## c: each byte's class: 1 zero, 2 control or whitespace (1 to 31 and
+## 127), 3 printable ASCII (32 to 126), 4 high (128 to 255, the bit
+## that 7 s_hiftRight leaves). Byte compares with Byte, never with Int.
+c := 1 + (b > b_yte 0) + ((b > b_yte 31) * b < b_yte 127) + 2 * i_nt 7 s_hiftRight b
+## u:s_tarts s: where each run of equal items of the sorted vector s
+## starts, from 1: the first item, and each one that differs from the
+## item before it (2 '!= n_wise compares every neighbor pair).
+u:s_tarts := { s -> w_here 1 c_at 2 '!= n_wise s }
+## u:c_ounts s: how long each of those runs is, the gaps between the
+## starts and one past the end (-2 '- n_wise: each next minus this).
+u:c_ounts := { s -> -2 '- n_wise (u:s_tarts s) c_at 1 + t_ally s }
+## h: the histogram, how many bytes have each value 0 to 255: the bytes
+## sorted, each run's length put at its value's place (a_mend) among
+## 256 zeros.
+s := s_ort v
+h := (256 r_eshape 0) a_mend (1 + (u:s_tarts s) s_elect s, u:c_ounts s)
+## u:e_ntropy w: the Shannon entropy of the bytes w, in bits a byte:
+## the run lengths of w sorted, over its count, are the probabilities
+## p of the values in it, and the entropy is the sum of p log2 1/p.
+u:e_ntropy := { w ->
+  p := (u:c_ounts s_ort w) / t_ally w
+  '+ r_/ p * (l_og 1 / p) / l_og 2
+}
+## e: the entropy of each full 64-byte window (one per row of the
+## picture), from 0 (one value) to 6 (64 different values).
+e := 1 'u:e_ntropy r_ank ((n d_iv cols) c_at cols) r_eshape v
+## u:b_its k x: each item of the Byte vector x as its k lowest bits, the
+## highest first, a row per item: x shifted right by k - 1 down to 0
+## places (t_able), each time keeping the lowest bit.
+u:b_its := { k x -> i_nt (b_yte 1) b_itAnd x '{ a s -> s s_hiftRight a } t_able r_ev o_ffsets k }
+
+# -- the image: the classes as colors, written as a BMP file -----------
+## m: the class map, rows by cols, 0 past the end of the file.
+m := (rows c_at cols) r_eshape (rows * cols) t_ake c
+## palette: a color (red, green, blue) for past the end and each class.
+palette := (5 c_at 3) r_eshape 48 48 56 0 0 0 64 200 96 80 140 255 240 70 60
+## u:l_e32 x: each Int of x as four bytes, lowest first (little-endian):
+## shifted right by 0, 8, 16 and 24 places, each masked to its low 8 bits.
+u:l_e32 := { x -> b_yte 255 b_itAnd x '{ a s -> s s_hiftRight a } t_able 0 8 16 24 }
+## pixels: the BMP's pixel bytes, rows bottom first (r_ev), each pixel
+## blue, green, red (1 'r_ev r_ank); rows of cols * 3 bytes need no
+## padding when cols is a multiple of 4.
+pixels := b_yte r_avel 1 'r_ev r_ank (1 + r_ev m) s_elect palette
+## header: "BM", then 13 little-endian 32-bit fields: file size, 0,
+## where the pixels start (54), the info size (40), width, height, the
+## two 16-bit fields planes 1 and 24 bits a pixel packed into one by
+## s_hiftLeft, no compression, the pixel bytes, 2835 pixels a meter
+## twice (72 dpi), and no palette.
+size := t_ally pixels
+fields := (54 + size) c_at 0 54 40 c_at cols c_at rows c_at (1 b_itOr 16 s_hiftLeft 24) c_at 0 c_at size c_at 2835 2835 0 0
+header := (b_yte []U_CS "BM") c_at r_avel u:l_e32 fields
+written := (header c_at pixels) []B_PUT out
+# -- end of the core ---------------------------------------------------
+
+# The file's size, and how many bytes of each class: zero, control or
+# whitespace, printable, high.
+n
+'+ r_/ c '= t_able 1 2 3 4
+
+# The byte map, 64 bytes a row: a printable byte as itself, a zero as
+# '.', a control or whitespace byte as '_', a high byte as '#'.
+(rows c_at cols) r_eshape (rows * cols) t_ake []U_CHAR (v * c = 3) + (46 * c = 1) + (95 * c = 2) + 35 * c = 4
+
+# The histogram as a 16 by 16 table, high nibble down, low nibble
+# across: ' ' none, then '.' to '@' for 1, 2 to 3, 4 to 7, ... bytes.
+k := (h > 0) + (h > 0) * 8 m_in f_loor (l_og 1 m_ax h) / l_og 2
+"0123456789abcdef"
+(16 c_at 16) r_eshape (1 + k) s_elect " .:-=+*#%@"
+
+# The most common byte values, and how many times each appears.
+4 t_ake (g_rade n_eg h) - 1
+4 t_ake (g_rade n_eg h) s_elect h
+
+# The entropy of each 64-byte row, in bits a byte (at most 6), to a
+# tenth.
+(r_ound 10 * e) / 10
+
+# Two bytes, at offsets 64 ('B', 0x42) and 3784 (0xc8, in the run of
+# every value): each one's high and low nibbles, then its 8 bits.
+x := (1 + 64 3784) s_elect b
+x
+i_nt 4 s_hiftRight x
+i_nt (b_yte 15) b_itAnd x
+8 u:b_its x
+
+# The image written: its size in bytes, as []B_SIZE reads it back, its
+# first two bytes ("BM") and its width and height (bytes 18 to 25),
+# each four little-endian bytes put back together by shifts.
+written
+[]B_SIZE out
+[]U_CHAR i_nt []B_GETR (out, 0, 2)
+'b_itOr r_/_2 ((2 c_at 4) r_eshape 0 8 16 24) s_hiftLeft (2 c_at 4) r_eshape i_nt []B_GETR (out, 18, 8)

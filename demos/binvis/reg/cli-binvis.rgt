@@ -1,0 +1,3 @@
+command = '"$XETAL" run --seed 1 --draw "$XETAL_DRAW" binvis.xtl'
+exit_code = 0
+desc = "binvis: binvis.xtl run by the pinned xetal CLI"
