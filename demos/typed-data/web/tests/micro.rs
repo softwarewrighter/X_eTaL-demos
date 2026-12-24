@@ -139,8 +139,16 @@ fn an_edited_table_runs() {
 }
 
 #[test]
-fn text_is_quoted_for_x_etal() {
-    assert_eq!(quoted("a\"b\\c\nd\te"), "\"a\\\"b\\\\c\\nd\\te\"");
+fn text_is_a_raw_string_for_x_etal() {
+    assert_eq!(quoted("abc"), r#"r"abc""#);
+    assert_eq!(quoted("a\"b\\c\nd\te"), "r#\"a\"b\\c\nd\te\"#");
+    assert_eq!(quoted(r##"say "#hi"#"##), r###"r##"say "#hi"#"##"###);
+    assert_eq!(quoted("x\r\ny"), "r\"x\ny\"");
+    // X_eTaL reads each back as the text itself.
+    for t in ["abc", "a\"b\\c\nd", r##"say "#hi"#"##, "(\"a\", 1)\n"] {
+        let out = microscope::run::output(&format!("t := {}\nt_ally t\n", quoted(t)), 1).unwrap();
+        assert_eq!(out[0].trim(), t.chars().count().to_string(), "{t}");
+    }
     assert!(run("(1").is_err());
     let _ = Column::Text(vec![]);
 }

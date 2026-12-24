@@ -152,7 +152,7 @@ pub fn app() -> Html {
                     { pictures(&model, r) }
                     <section class="panel code">
                         <h2>{"The program"}</h2>
-                        <p class="note">{"Exactly the program X_eTaL ran in your browser: the data text (written in by the page, folded), the core of typed-data.xtl, "}{code("body := text []X_READ schema")}{", each stage, and the lines printing what the page shows. The stage you pick is highlighted."}</p>
+                        <p class="note">{"Exactly the program X_eTaL ran in your browser: the data text (written in by the page as a raw string, exactly as in planets.xtln), the core of typed-data.xtl, "}{code("body := text []X_READ schema")}{", each stage, and the lines printing what the page shows. The stage you pick is highlighted."}</p>
                         { source(&model.program, model.focus) }
                     </section>
                 </div>

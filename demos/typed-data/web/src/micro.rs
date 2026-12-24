@@ -40,21 +40,15 @@ pub const PRESETS: &[Preset] = &[
     Preset { name: "Wrong: years renamed period", file: include_str!("../../wrong/renamed.xtln") },
 ];
 
-/// `text` as an X_eTaL string literal.
+/// `text` as an X_eTaL raw string literal (ST4), so the program shows
+/// the data exactly as written: `r"..."` when it holds no quote, else
+/// `r#"..."#` with as many `#` as it takes that no `"` in the text is
+/// followed by them (a raw string ends only there). Carriage returns
+/// are dropped (the reader refuses them).
 pub fn quoted(text: &str) -> String {
-    let mut s = String::from("\"");
-    for c in text.chars() {
-        match c {
-            '\\' => s.push_str("\\\\"),
-            '"' => s.push_str("\\\""),
-            '\n' => s.push_str("\\n"),
-            '\t' => s.push_str("\\t"),
-            '\r' => {}
-            c => s.push(c),
-        }
-    }
-    s.push('"');
-    s
+    let text = text.replace('\r', "");
+    let h = (0..).map(|n| "#".repeat(n)).find(|h| !text.contains(&format!("\"{h}"))).unwrap_or_default();
+    format!("r{h}\"{text}\"{h}")
 }
 
 /// The columns of a table: (field name, is it text).
