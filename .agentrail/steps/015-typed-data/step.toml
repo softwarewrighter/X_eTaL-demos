@@ -1,6 +1,6 @@
 number = 15
 slug = "typed-data"
-status = "pending"
+status = "in-progress"
 description = "New demo demos/typed-data: a small dataset in an .xtln file read with []X_GET..."
 role = "production"
 context_files = []

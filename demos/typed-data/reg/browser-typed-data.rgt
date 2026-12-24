@@ -1,0 +1,3 @@
+command = "scripts/browser-check.sh typed-data"
+exit_code = 0
+desc = "typed-data: the built page run in headless Chrome shows X_eTaL's results"

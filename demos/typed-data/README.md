@@ -20,6 +20,8 @@ the last table that read.
 
 Live: [Typed data](https://softwarewrighter.github.io/X_eTaL-demos/typed-data/)
 
+[![Typed data: the live page](screenshot.png)](https://softwarewrighter.github.io/X_eTaL-demos/typed-data/)
+
 ## The program
 
 The core of `typed-data.xtl`, which the live page runs (the stages

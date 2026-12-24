@@ -429,7 +429,7 @@ dependencies and re-tested, then X_eTaL takes its open asks.
 | 10 | trace-landed | X_eTaL pinned at c8ed0ab5 (through 84af7923, the merge of its PR 231): ask D8, the per-operation trace, landed and checked by `shared/microscope/tests/trace.rs`; the test found that a parenthesized argument lost its opening parenthesis, fixed in X_eTaL PR 232 before the pin. Every demo's goldens, web tests and browser check pass |
 | 11 | xetal-bump-306f164 | X_eTaL pinned at 306f1648 (main of 2026-12-22, from c8ed0ab5: `[]X_READ` and `[]X_SHOW` read and show .xtln data in memory, `r_ank` over no cells keeps their axes, the live demo's notebook shows each statement's bindings); X_eTaL-libraries already at its latest (4deb6ca). Every demo's goldens, web tests and browser check pass with no change. `just bench-check` flags `transpose` (+31% to +74%), slower already at c8ed0ab5 and bcdd353 on this machine, not at 1998414: an open speed ask (docs/xetal-asks.md, Transpose speed); the pin is kept, the pages' own programs within 15% |
 
-## Saga 12 -- bits and bytes (2026-12-24)
+## Saga 12 -- bits and bytes (2026-12-24)  [DONE]
 
 The user (2026-12-24): new demos for what X_eTaL gained since the last
 one (advent-2026, at bcdd353): bitwise operations (B34), the Byte type
