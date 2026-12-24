@@ -1,0 +1,1 @@
+X_eTaL pinned at 306f1648 (from c8ed0ab5); libraries already latest. just gate passes with no demo change. bench-check flags transpose +31..74%, which predates the pin (bcdd353 +26%, c8ed0ab5 +53..62%, 1998414 -6% on this machine): open speed ask filed in docs/xetal-asks.md, pin kept. Saga 12 (bits and bytes) planned in docs/plan.md.
