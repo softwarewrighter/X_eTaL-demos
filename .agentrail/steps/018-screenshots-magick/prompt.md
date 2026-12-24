@@ -1,0 +1,1 @@
+ImageMagick now installed (user, 2026-12-24): regenerate the screenshots of xor-patterns, lfsr, binvis and typed-data with just screenshots (palette-reduced like the others) in place of the Chrome + sips ones; commit, publish.
