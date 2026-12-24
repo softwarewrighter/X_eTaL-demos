@@ -13,6 +13,8 @@ builds CRC-32's table, and the page checksums your text with it.
 
 Live: [Shift registers](https://softwarewrighter.github.io/X_eTaL-demos/lfsr/)
 
+[![Shift registers: the live page](screenshot.png)](https://softwarewrighter.github.io/X_eTaL-demos/lfsr/)
+
 ## The program
 
 The core of `lfsr.xtl`, which the live page runs:

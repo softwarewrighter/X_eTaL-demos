@@ -1,0 +1,5 @@
+page: loaded
+errors: none
+found: period 255 = 2^8 - 1
+found: CRC-32 = CBF43926 (3421780262)
+found: Step 0: state 1 (0x01)

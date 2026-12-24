@@ -434,13 +434,15 @@ dependencies and re-tested, then X_eTaL takes its open asks.
 The user (2026-12-24): new demos for what X_eTaL gained since the last
 one (advent-2026, at bcdd353): bitwise operations (B34), the Byte type
 and files of bytes (T12), and typed data in .xtln files (`[]X_GET`,
-`[]X_READ`). Steps 12 to 15 continue the saga record's numbering.
+`[]X_READ`). Steps 12 to 15 continue the saga record's numbering;
+binvis, lfsr and typed-data were built in parallel (one worktree each)
+and landed in the order they finished.
 
 | # | Step slug | Delivers |
 | - | --------- | -------- |
 | 12 | xor-patterns | pictures from one bitwise line each, over an outer product of index vectors: Sierpinski (`x AND y = 0`), munching squares (`(x XOR y) < t`), an XOR texture |
-| 13 | binvis | a file's bytes as a picture (classes, nibbles, a histogram, local entropy); the command line writes a real image file with `[]B_PUT` |
-| 14 | lfsr | a linear feedback shift register's bits over time and its period; a CRC-32 table as an array and a checksum checked |
+| 13 | lfsr | a linear feedback shift register's bits over time and its period; a CRC-32 table as an array and a checksum checked |
+| 14 | binvis | a file's bytes as a picture (classes, nibbles, a histogram, local entropy); the command line writes a real image file with `[]B_PUT` |
 | 15 | typed-data | a dataset in an .xtln file read with its types checked, through a `t_hen` pipeline to a chart |
 
 ## Saga 4 -- deferred (blocked on asks): MOVED to X_eTaL-ML
