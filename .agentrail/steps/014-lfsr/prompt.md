@@ -1,0 +1,1 @@
+New demo demos/lfsr: a linear feedback shift register (Fibonacci/Galois) stepped with b_itXor, s_hiftRight, b_itAnd over p_ower, drawn as a strip of register bits over time (like ca-lab), its period found and shown; a CRC-32 table built as an array and a checksum of a text checked against a known value. Goldens, web app, README, gallery.

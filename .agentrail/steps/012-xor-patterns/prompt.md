@@ -1,0 +1,1 @@
+New demo demos/xor-patterns: bitwise operations (B34: b_itAnd, b_itXor, s_hiftRight) over an outer product of index vectors make classic pictures in one line each: x AND y = 0 (Sierpinski), (x XOR y) < t (munching squares, animated over t), an XOR texture. CLI program with goldens, a web app through shared/microscope, README, browser check, gallery entry.

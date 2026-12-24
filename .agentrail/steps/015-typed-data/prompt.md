@@ -1,0 +1,1 @@
+New demo demos/typed-data: a small dataset in an .xtln file read with []X_GET (types checked where the program is compiled; []X_READ in memory for the page), filtered, grouped and charted through a t_hen pipeline; a wrong field type shown as a compile-time error in the README. Goldens, web app, README, gallery. Close saga 12 in docs/plan.md.

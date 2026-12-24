@@ -1,0 +1,8 @@
+number = 14
+slug = "lfsr"
+status = "pending"
+description = "New demo demos/lfsr: a linear feedback shift register (Fibonacci/Galois) step..."
+role = "production"
+context_files = []
+created_at = "2026-12-24T13:49:04"
+commits = []

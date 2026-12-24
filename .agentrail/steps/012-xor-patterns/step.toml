@@ -1,0 +1,8 @@
+number = 12
+slug = "xor-patterns"
+status = "pending"
+description = "New demo demos/xor-patterns: bitwise operations (B34: b_itAnd, b_itXor, s_hif..."
+role = "production"
+context_files = []
+created_at = "2026-12-24T13:49:04"
+commits = []
