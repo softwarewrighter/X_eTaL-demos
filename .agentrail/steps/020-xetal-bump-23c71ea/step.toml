@@ -1,8 +1,9 @@
 number = 20
 slug = "xetal-bump-23c71ea"
-status = "in-progress"
+status = "completed"
 description = "User request 2026-12-28: move to the latest X_eTaL (23c71ea3: completion by l..."
 role = "production"
 context_files = []
 created_at = "2026-12-28T13:38:12"
-commits = []
+completed_at = "2026-12-28T13:46:57"
+commits = ["55944733cd97f5045c5e939b713bd0c1ec27a4a6"]

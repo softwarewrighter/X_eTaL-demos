@@ -1,0 +1,1 @@
+Pinned X_eTaL 23c71ea3 (from 306f1648) and X_eTaL-libraries 2ef8e50 (from 4deb6ca). just gate ok for all 19 demos with no change; bench-check flags only transpose (+55/+71%, the open ask, unchanged). Docs name the new pin. Published.
