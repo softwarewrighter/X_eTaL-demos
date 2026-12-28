@@ -6,9 +6,9 @@ demos, which moved there; they stay here as the record until X_eTaL-ML
 carries them. This repo does not change X_eTaL: each ask is filed
 here (and taken to `../X_eTaL`), the demo uses the workaround noted
 below or waits, and the workaround is removed when the ask lands in the
-pinned release (`XETAL_COMMIT`, now X_eTaL 306f1648, main of
-2026-12-22; the open asks were re-checked against it and against
-X_eTaL's ledger, `docs/asks.toml` there, on 2026-12-24). X_eTaL keeps its own
+pinned release (`XETAL_COMMIT`, now X_eTaL 23c71ea3, main of
+2026-12-28; the open asks were re-checked against it and against
+X_eTaL's ledger, `docs/asks.toml` there, on 2026-12-28). X_eTaL keeps its own
 ledger of these asks (its `docs/asks.md`, D1 to D21).
 
 Each entry: status (open, filed, landed, dropped), kind (feature, bug
@@ -18,7 +18,7 @@ demos work with that are not asks.
 
 | Status | Kind | Ask | Demos | Workaround |
 | ------ | ---- | --- | ----- | ---------- |
-| open (2026-12-24) | speed (regression) | Transpose `o_\\` slower since the October baseline, measured on the machine the baseline was recorded on (macOS, reference loop 28.8 to 30.6 ms at each pin): `just bench-check`'s `transpose` (`o_\\ x`, 512 x 512 Float, 32 times) is -6% at 1998414, +26% at bcdd353, +53% to +62% at c8ed0ab5 and +31% to +74% at 306f1648; `rotate` (`1 o_-_2 x`) -19%, +18%, +11% to +14%, +11% to +19%. The rise between bcdd353 and c8ed0ab5 spans b9b39ee8 (arrays with one owner changed in place, D236) and 88334578 (a built-in reads a stored array without copying it). See Details, Transpose speed | none of the pages' own programs (all within 15%, langtons-ant 42% faster); image-pipeline uses `o_\\` once on a small kernel | none needed; the pin is kept (the previous pin was as slow) |
+| open (2026-12-24) | speed (regression) | Transpose `o_\\` slower since the October baseline, measured on the machine the baseline was recorded on (macOS, reference loop 28.8 to 30.6 ms at each pin): `just bench-check`'s `transpose` (`o_\\ x`, 512 x 512 Float, 32 times) is -6% at 1998414, +26% at bcdd353, +53% to +62% at c8ed0ab5, +31% to +74% at 306f1648 and +55%, +71% at 23c71ea3 (its c_at and e_nlist change, D263, did not move it); `rotate` (`1 o_-_2 x`) -19%, +18%, +11% to +14%, +11% to +19%. The rise between bcdd353 and c8ed0ab5 spans b9b39ee8 (arrays with one owner changed in place, D236) and 88334578 (a built-in reads a stored array without copying it). See Details, Transpose speed | none of the pages' own programs (all within 15%, langtons-ant 42% faster); image-pipeline uses `o_\\` once on a small kernel | none needed; the pin is kept (the previous pin was as slow) |
 | open (2026-12-24) | feature | Hex (and binary) Int literals: `0xFF + 1` is `error[bad-number]: a number must be followed by a space, symbol or bracket`. Bit-twiddling programs write masks and polynomials in hex, and decimal hides the bit pattern (0xB400 is 46080, CRC-32's 0xEDB88320 is 3988292384); a Byte already prints as `0x..`, but an Int cannot be written that way | lfsr (also xor-patterns, binvis) | decimal literals with the hex in a comment; the pages show hex themselves |
 | open (2026-12-24) | feature (library or built-in) | UTF-8 from text to bytes: checksums and hashes are defined over bytes, and T12/ST7 say text and bytes meet only through encodings, but neither the pinned X_eTaL nor X_eTaL-libraries 4deb6ca has a UTF-8 encoder in memory (`[]U_CS` gives code points: `99 97 102 233` for caf plus e-acute, not `63 61 66 C3 A9`) | lfsr (CRC-32 of a text) | the character codes used as bytes (Latin-1); the page refuses a code over 255 |
 | open (2026-12-24) | feature (library), low priority | An Int as hex text: today `o_\\ ((1 + (8 r_eshape 16) e_ncode v) s_elect "0123456789ABCDEF")` | lfsr | that line, as `u:h_ex` |
@@ -418,7 +418,7 @@ built at each commit. Ask: bring `t_able` and `i_nner` back to (or
 past) their 06d39fa speed; a benchmark of both in the speed saga would
 keep them there.
 
-### Transpose speed (1998414 to 306f1648)
+### Transpose speed (1998414 to 23c71ea3)
 
 Open, 2026-12-24. `just bench-check` on macOS, best of 7, against
 docs/bench.json (recorded at 1c1617e on the same machine):
@@ -429,6 +429,7 @@ docs/bench.json (recorded at 1c1617e on the same machine):
 | bcdd353 (2026-11-29) | +26% | +18% |
 | c8ed0ab5 (2026-12-17) | +53%, +62% | +11%, +14% |
 | 306f1648 (2026-12-22) | +31% to +74% (four runs) | +11% to +19% |
+| 23c71ea3 (2026-12-28) | +55%, +71% | +15%, +10% |
 
 Repro: `x := (512 c_at 512) r_eshape 0.5 0.25 0.125`, then `o_\ x`
 32 times through `xetal-play` (tools/bench's `transpose` case). The
